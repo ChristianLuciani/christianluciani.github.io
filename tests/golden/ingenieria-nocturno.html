@@ -1331,6 +1331,9 @@ a { color:inherit; }
   opacity:0; animation:fadeUp 1s 1s both;
 }
 #btn-download:hover { background:rgba(121,226,255,0.18); box-shadow:0 0 20px rgba(121,226,255,0.25); }
+/* Interruptor del template (CV_DOWNLOAD_VISIBLE en cover_html.ts): con el botón
+   apagado viaja el atributo `hidden` y esta regla le gana al display:flex de arriba. */
+#btn-download[hidden] { display:none; }
 
 /* ══════════════════════════════════════════════
    ESTILOS DE IMPRESIÓN — CV plano A4
@@ -1999,8 +2002,11 @@ body { font-size:15px; line-height:1.5; }
   </div>
 </header>
 
-<!-- ── BOTÓN DESCARGA CV (imprimir → guardar como PDF) ── -->
-<button id="btn-download" type="button" aria-label="Descargar CV en PDF">↓ Descargar CV</button>
+<!-- ── BOTÓN DESCARGA CV (imprimir → guardar como PDF) ──
+     Apagado por CV_DOWNLOAD_VISIBLE: sigue en el DOM con el atributo hidden
+     (no se borra de la estructura); la regla #btn-download[hidden] de cada
+     skin css lo oculta. -->
+<button id="btn-download" type="button" aria-label="Descargar CV en PDF" hidden>↓ Descargar CV</button>
 
 <!-- ── BARRA DE PROGRESO ───────────────────────────── -->
 <div id="progress"></div>

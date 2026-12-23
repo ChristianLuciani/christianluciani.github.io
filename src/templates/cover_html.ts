@@ -8,6 +8,16 @@
 import { navDotsHtml } from "../cv/render.ts";
 import { t, ta, tae } from "../content/copy.ts";
 
+/**
+ * Interruptor de la descarga de CV. En `false` el botón SIGUE en la estructura
+ * (DOM, handler de `src/ts/app/ui.ts`, copy ES/EN y reglas de las pieles) pero
+ * no se ve ni entra al orden de foco: viaja con el atributo `hidden`, que cada
+ * `skin.css` respeta con `#btn-download[hidden] { display:none }` — sin esa
+ * regla, el `display:flex` de `#btn-download` ganaría al `hidden` del UA.
+ * Para reactivar la descarga: `true` + `npm run build:html` + `npm run golden:update`.
+ */
+const CV_DOWNLOAD_VISIBLE = false;
+
 function coverTop(): string {
   return `<header class="hud">
   <div class="hud-inner">
@@ -43,8 +53,11 @@ function coverTail(): string {
   </div>
 </header>
 
-<!-- ── BOTÓN DESCARGA CV (imprimir → guardar como PDF) ── -->
-<button id="btn-download" type="button" aria-label="${ta("cover.downloadAria")}">${t("cover.download")}</button>
+<!-- ── BOTÓN DESCARGA CV (imprimir → guardar como PDF) ──
+     Apagado por CV_DOWNLOAD_VISIBLE: sigue en el DOM con el atributo hidden
+     (no se borra de la estructura); la regla #btn-download[hidden] de cada
+     skin css lo oculta. -->
+<button id="btn-download" type="button" aria-label="${ta("cover.downloadAria")}"${CV_DOWNLOAD_VISIBLE ? "" : " hidden"}>${t("cover.download")}</button>
 
 <!-- ── BARRA DE PROGRESO ───────────────────────────── -->
 <div id="progress"></div>

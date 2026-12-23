@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christian Luciani — Museo de una Trayectoria</title>
-<meta name="description" content="Christian Luciani — Investigador independiente en Cuenca, Ecuador. Creador de Kontablo, ontología contable universal basada en grafos para la economía agéntica. Física, inteligencia sintética y tecnología educativa.">
+<title>Christian Luciani — Ingeniería de Sistemas</title>
+<meta name="description" content="Christian Luciani — Ingeniero de sistemas en Cuenca, Ecuador. Arquitecturas de software agéntico, ontologías contables y infraestructura soberana. Física, inteligencia sintética y docencia.">
 <meta name="author" content="Christian Luciani">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Christian Luciani — Investigador independiente">
-<meta property="og:description" content="Creador de Kontablo, ontología contable universal para la economía agéntica. Investigador independiente en Cuenca, Ecuador.">
+<meta property="og:title" content="Christian Luciani — Ingeniería de sistemas">
+<meta property="og:description" content="Arquitecto de software agéntico y ontologías contables. Ingeniero de sistemas en Cuenca, Ecuador.">
 <meta property="og:url" content="https://christianluciani.github.io/">
 <meta property="og:image" content="https://christianluciani.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Christian Luciani — Investigador independiente">
-<meta name="twitter:description" content="Creador de Kontablo, ontología contable universal para la economía agéntica. Física, inteligencia sintética y tecnología educativa.">
+<meta name="twitter:title" content="Christian Luciani — Ingeniería de sistemas">
+<meta name="twitter:description" content="Arquitecturas de software agéntico, ontologías contables e infraestructura soberana. Física, inteligencia sintética y docencia.">
 <meta name="twitter:image" content="https://christianluciani.github.io/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-aurea-teal.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-aurea-teal-32.png">
@@ -289,31 +289,31 @@
 ══════════════════════════════════════════════ */
 :root {
   /* fondo y tinta (laboratorio) */
-  --bg-0: #050810;
-  --bg-1: #0b1120;
-  --ink: #e7edf6;
-  --ink-dim: #8b9bb0;
-  --ink-meta: #75849a;   /* AA 4,79:1 sobre tarjeta — TODO texto chico/label */
-  --ink-faint: #5b6a7e;  /* solo decoración (3,30–3,63:1, no es color de texto) */
-  --line: rgba(140, 170, 200, 0.14);
-  --line-soft: rgba(140, 170, 200, 0.08);
+  --bg-0: #0a0d12;
+  --bg-1: #121822;
+  --ink: #e9eef4;
+  --ink-dim: #a6b4c4;
+  --ink-meta: #93a3b4;   /* AA 4,79:1 sobre tarjeta — TODO texto chico/label */
+  --ink-faint: #7d8b9c;  /* solo decoración (3,30–3,63:1, no es color de texto) */
+  --line: rgba(150, 185, 215, 0.18);
+  --line-soft: rgba(150, 185, 215, 0.09);
 
   /* acentos compartidos */
-  --teal: #00c9c0;
-  --gold: #c9a84c;
-  --ice: #7ad7ff;
-  --coral: #ff8a70;
+  --teal: #4cc9f0;
+  --gold: #f2b950;
+  --ice: #9ee6ff;
+  --coral: #ff9f7a;
 
   /* tipografía: stacks del sistema, 0 requests a fuentes */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  --font-display: var(--font-sans);
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-body: var(--font-sans);
 
   /* alias históricos (mismo valor, nombres viejos conservados) */
   --night: var(--bg-0);
   --deep: var(--bg-1);
-  --surface: #111827;
+  --surface: #1a232e;
   --text: var(--ink);
   --muted: var(--ink-meta); /* el #6b7a8d caía a 4,05 sobre tarjeta: retirado */
   --border: var(--line);
@@ -322,10 +322,10 @@
   --display: var(--font-display);
 
   /* superficie */
-  --radius: 15px;
-  --radius-chip: 99px;
-  --card: rgba(255, 255, 255, 0.016);
-  --container: 1220px;
+  --radius: 6px;
+  --radius-chip: 8px;
+  --card: rgba(255, 255, 255, 0.022);
+  --container: 1180px;
 }
 
 /* ══════════════════════════════════════════════
@@ -336,9 +336,11 @@ html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 html, body { min-height:100%; }
 body {
   background:
-    radial-gradient(1000px 680px at 12% -5%, rgba(0,201,192,.07), transparent 62%),
-    radial-gradient(900px 620px at 92% 0%, rgba(201,168,76,.06), transparent 60%),
-    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 62%);
+    linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0/100% 56px,
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0/56px 100%,
+    radial-gradient(1100px 720px at 8% -8%, rgba(76,201,240,.06), transparent 60%),
+    radial-gradient(900px 620px at 96% 0%, rgba(242,185,80,.06), transparent 58%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 70%);
   background-attachment:fixed;
   color:var(--ink);
   font-family:var(--font-body);
@@ -351,7 +353,7 @@ body {
 img, svg, canvas { max-width:100%; }
 a { color:inherit; }
 :focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
-::selection { background:rgba(0,201,192,.28); color:var(--ink); }
+::selection { background:rgba(76,201,240,.28); color:var(--ink); }
 
 /* ══════════════════════════════════════════════
    SKIP-TO-CONTENT LINK
@@ -385,7 +387,7 @@ a { color:inherit; }
 .hud {
   position:sticky; top:0; z-index:200;
   border-bottom:1px solid var(--line-soft);
-  background:rgba(5,8,16,.88);
+  background:rgba(10,13,18,.88);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
@@ -424,7 +426,7 @@ a { color:inherit; }
 .nav-dot:hover { color:var(--ink); background:rgba(255,255,255,.03); }
 .nav-dot.active, .nav-dot[aria-current="true"] {
   color:var(--teal);
-  background:rgba(0,201,192,.12);
+  background:rgba(76,201,240,.12);
 }
 .nav-dot.active .n, .nav-dot[aria-current="true"] .n { color:var(--teal); opacity:.75; }
 .hud-current {
@@ -447,7 +449,7 @@ a { color:inherit; }
   padding:4px 9px; border:1px solid var(--line); border-radius:var(--radius-chip);
   font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
 }
-#btn-lang:hover { color:var(--teal); border-color:rgba(0,201,192,.45); }
+#btn-lang:hover { color:var(--teal); border-color:rgba(76,201,240,.45); }
 #btn-sound {
   width:30px; height:30px; border:1px solid transparent; border-radius:var(--radius-chip);
   display:flex; align-items:center; justify-content:center; padding:0;
@@ -482,8 +484,8 @@ a { color:inherit; }
   z-index:2;
   display:inline-flex; align-items:center; gap:.55rem;
   padding:.6rem 1rem;
-  background:rgba(0,201,192,.06);
-  border:1px solid rgba(0,201,192,.28);
+  background:rgba(76,201,240,.06);
+  border:1px solid rgba(76,201,240,.28);
   border-radius:9px;
   color:var(--ink-dim);
   font-family:var(--font-mono);
@@ -492,7 +494,7 @@ a { color:inherit; }
   transition:color .2s, border-color .2s, background .2s;
   opacity:0; animation:fadeUp .6s .2s both;
 }
-#btn-skip-intro:hover { color:var(--teal); border-color:rgba(0,201,192,.55); background:rgba(0,201,192,.12); }
+#btn-skip-intro:hover { color:var(--teal); border-color:rgba(76,201,240,.55); background:rgba(76,201,240,.12); }
 #btn-skip-intro:focus-visible { outline:2px solid var(--teal); outline-offset:3px; color:var(--teal); }
 #btn-skip-intro .skip-intro-arrow { font-size:12px; line-height:1; }
 
@@ -533,7 +535,7 @@ a { color:inherit; }
 #brand-logo.minimized .brand-mini { display:block; }
 #brand-logo.minimized:hover { filter:brightness(1.3) drop-shadow(0 0 6px var(--teal)); }
 #brand-logo { transition:filter .14s ease-out; }
-#brand-logo.is-tick { filter:drop-shadow(0 0 8px rgba(201,168,76,.4)); }
+#brand-logo.is-tick { filter:drop-shadow(0 0 8px rgba(242,185,80,.4)); }
 
 #brand-logo .seg { fill:none; stroke-linecap:round; stroke-linejoin:round; }
 #brand-logo .ghost { fill:none; stroke:var(--gold); stroke-width:1.4; stroke-dasharray:3 9; stroke-linecap:round; opacity:0; }
@@ -745,7 +747,7 @@ a { color:inherit; }
   overflow:hidden;
   opacity:0; animation:fadeUp .8s .65s both;
 }
-.hero-metrics > div { padding:13px 15px; background:rgba(11,17,32,.82); }
+.hero-metrics > div { padding:13px 15px; background:rgba(18,24,34,.82); }
 .hero-metrics dt {
   margin:0 0 4px;
   color:var(--ink-meta);
@@ -790,7 +792,7 @@ a { color:inherit; }
 
 /* AHORA — feed estático (#117): chrome, 5 filas, sin animación. El contenido
    llega en el HTML inicial (JS off lo ve): no hay inserción posterior ni layout shift. */
-.now-strip { position:relative; padding:clamp(20px,3.2vw,32px) clamp(18px,4vw,52px); border-bottom:1px solid var(--line-soft); background:rgba(11,17,32,.35); }
+.now-strip { position:relative; padding:clamp(20px,3.2vw,32px) clamp(18px,4vw,52px); border-bottom:1px solid var(--line-soft); background:rgba(18,24,34,.35); }
 .now-inner { width:min(var(--container), 100%); margin:0 auto; }
 .now-title { margin:0 0 12px; font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:.2em; text-transform:uppercase; }
 .now-list { margin:0; padding:0; list-style:none; display:grid; gap:7px; max-width:920px; }
@@ -809,7 +811,7 @@ a { color:inherit; }
   padding:clamp(54px,7vw,92px) clamp(18px,4vw,52px);
   scroll-margin-top:72px;
 }
-.room--alt { background:linear-gradient(180deg, rgba(11,17,32,.55), rgba(11,17,32,.18)); }
+.room--alt { background:linear-gradient(180deg, rgba(18,24,34,.55), rgba(18,24,34,.18)); }
 .room--hidden { display:none; }
 .room--contact { min-height:55vh; display:flex; align-items:center; }
 .illusion-canvas { display:block; width:100%; height:100%; }
@@ -872,7 +874,7 @@ a { color:inherit; }
   opacity:.55;
   border-radius:var(--radius) var(--radius) 0 0;
 }
-.entry:hover { border-color:rgba(0,201,192,.34); background:rgba(0,201,192,.03); }
+.entry:hover { border-color:rgba(76,201,240,.34); background:rgba(76,201,240,.03); }
 .entry-period { font-family:var(--font-mono); font-size:10px; color:var(--teal); letter-spacing:.12em; margin-bottom:6px; }
 .entry-title  { font-family:var(--font-display); font-size:19px; font-weight:500; color:var(--ink); line-height:1.25; margin-bottom:4px; letter-spacing:-.015em; }
 .entry-org    { font-family:var(--font-mono); font-size:10px; color:var(--ink-meta); margin-bottom:10px; }
@@ -893,6 +895,10 @@ a { color:inherit; }
 /* Dos fichas: sin una tercera columna vacía (El Marco: Kontablo + profile-as-code;
    Drahma va como showcase, no como tarjeta). */
 .project-grid--pair { grid-template-columns:repeat(2, minmax(0,1fr)); }
+/* S9 (#135): la curación de este tema deja UNA tarjeta en El Marco (la otra
+   pieza publicada se presenta como showcase). Sin esta regla la grilla de tres
+   columnas dejaría la ficha en 1/3 y dos huecos. */
+.project-card:only-child { grid-column:1 / -1; }
 .project-card {
   display:flex; flex-direction:column;
   position:relative; overflow:hidden;
@@ -910,8 +916,8 @@ a { color:inherit; }
 }
 .project-card:hover {
   transform:translateY(-2px);
-  border-color:rgba(0,201,192,.4);
-  background:rgba(0,201,192,.04);
+  border-color:rgba(76,201,240,.4);
+  background:rgba(76,201,240,.04);
 }
 /* Toda la ficha con artefacto es un solo enlace: el hit transparente cubre la
    tarjeta y los enlaces de la nota (repo, DOI, SSRN) quedan por encima. */
@@ -930,9 +936,9 @@ a { color:inherit; }
   padding:3px 9px; margin-bottom:12px;
   border-radius:var(--radius-chip);
 }
-.status-active  { background:rgba(0,201,192,.1); color:var(--teal); border:1px solid rgba(0,201,192,.3); }
-.status-private { background:rgba(201,168,76,.1); color:var(--gold); border:1px solid rgba(201,168,76,.3); }
-.status-paused  { background:rgba(117,132,154,.1); color:var(--ink-meta); border:1px solid rgba(117,132,154,.3); }
+.status-active  { background:rgba(76,201,240,.1); color:var(--teal); border:1px solid rgba(76,201,240,.3); }
+.status-private { background:rgba(242,185,80,.1); color:var(--gold); border:1px solid rgba(242,185,80,.3); }
+.status-paused  { background:rgba(147,163,180,.1); color:var(--ink-meta); border:1px solid rgba(147,163,180,.3); }
 .project-title  { font-family:var(--font-display); font-size:19px; font-weight:500; letter-spacing:-.02em; line-height:1.2; color:var(--ink); margin-bottom:8px; }
 .project-title em { color:var(--teal); font-style:normal; }
 .project-tagline { font-size:12.5px; color:var(--ink-dim); line-height:1.55; margin-bottom:12px; }
@@ -947,10 +953,10 @@ a { color:inherit; }
 .project-note .pub-doi + .pub-doi { margin-left:1rem; }
 .project-falta {
   margin-top:14px; padding:10px 12px;
-  border:1px solid rgba(201,168,76,.28);
+  border:1px solid rgba(242,185,80,.28);
   border-left:2px solid var(--gold);
   border-radius:0 8px 8px 0;
-  background:rgba(201,168,76,.05);
+  background:rgba(242,185,80,.05);
   font-family:var(--font-mono); font-size:10.5px; line-height:1.6;
   color:var(--ink-meta);
 }
@@ -982,7 +988,7 @@ a { color:inherit; }
   min-height:200px;
   transition:border-color .3s, transform .3s;
 }
-.gallery-slot:hover { transform:translateY(-2px); border-color:rgba(0,201,192,.35); z-index:2; }
+.gallery-slot:hover { transform:translateY(-2px); border-color:rgba(76,201,240,.35); z-index:2; }
 .gallery-slot img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.85) saturate(.8); transition:filter .4s; }
 .gallery-slot:hover img { filter:brightness(1) saturate(1); }
 .gallery-slot:not(:has(img)) {
@@ -998,7 +1004,7 @@ a { color:inherit; }
 .gallery-caption {
   position:absolute; bottom:0; left:0; right:0;
   padding:.8rem 1rem;
-  background:linear-gradient(to top, rgba(5,8,16,.9), transparent);
+  background:linear-gradient(to top, rgba(10,13,18,.9), transparent);
   font-family:var(--font-mono); font-size:9.5px;
   color:var(--ink); letter-spacing:.1em;
   opacity:0; transition:opacity .3s;
@@ -1025,7 +1031,7 @@ a { color:inherit; }
 .drahma-showcase-head { display:flex; align-items:center; gap:14px; margin-bottom:4px; }
 .drahma-showcase-logo {
   height:44px; width:auto; object-fit:contain;
-  filter:drop-shadow(0 0 8px rgba(0,201,192,.4));
+  filter:drop-shadow(0 0 8px rgba(76,201,240,.4));
   opacity:.92;
 }
 .drahma-showcase-title {
@@ -1055,7 +1061,7 @@ a { color:inherit; }
   background:var(--card);
   transition:background .3s, border-color .3s;
 }
-.drahma-cell:hover { background:rgba(0,201,192,.05); border-color:rgba(0,201,192,.28); }
+.drahma-cell:hover { background:rgba(76,201,240,.05); border-color:rgba(76,201,240,.28); }
 .drahma-cell-icon  { font-size:1.6rem; margin-bottom:10px; }
 .drahma-cell-label { font-family:var(--font-mono); font-size:9.5px; color:var(--teal); letter-spacing:.14em; text-transform:uppercase; margin-bottom:6px; }
 .drahma-cell-text  { font-size:12.5px; color:var(--ink-dim); line-height:1.55; }
@@ -1090,7 +1096,7 @@ a { color:inherit; }
   border-bottom:1px solid var(--line-soft);
   transition:background .3s;
 }
-.pub-item:hover { background:rgba(0,201,192,.03); }
+.pub-item:hover { background:rgba(76,201,240,.03); }
 .pub-year    { font-family:var(--font-mono); font-size:10.5px; color:var(--teal); letter-spacing:.12em; padding-top:3px; }
 .pub-title   { font-size:14px; color:var(--ink); line-height:1.45; margin-bottom:4px; }
 .pub-journal { font-family:var(--font-mono); font-size:10px; color:var(--ink-meta); line-height:1.5; }
@@ -1103,16 +1109,16 @@ a { color:inherit; }
   transition:opacity .3s, border-color .3s;
   display:block; flex-shrink:0;
 }
-.pub-item:hover .pub-thumb { opacity:1; border-color:rgba(0,201,192,.4); }
+.pub-item:hover .pub-thumb { opacity:1; border-color:rgba(76,201,240,.4); }
 .pub-thumb.error {
   display:flex; align-items:center; justify-content:center;
-  background:rgba(0,201,192,.04); border:1px solid var(--line-soft);
+  background:rgba(76,201,240,.04); border:1px solid var(--line-soft);
   font-family:var(--font-mono); font-size:.4rem; color:var(--ink-meta);
   letter-spacing:.05em; text-align:center; line-height:1.3;
 }
 .pub-thumb-placeholder {
   width:56px; height:40px;
-  background:rgba(0,201,192,.06); border:1px solid var(--line-soft);
+  background:rgba(76,201,240,.06); border:1px solid var(--line-soft);
   display:flex; align-items:center; justify-content:center;
   font-family:var(--font-mono); font-size:.45rem; color:var(--ink-meta);
   letter-spacing:.1em; text-align:center; line-height:1.4;
@@ -1134,7 +1140,7 @@ a { color:inherit; }
   background:var(--card);
   transition:background .25s, border-color .25s;
 }
-.skill-block:hover { background:rgba(0,201,192,.04); border-color:rgba(0,201,192,.28); }
+.skill-block:hover { background:rgba(76,201,240,.04); border-color:rgba(76,201,240,.28); }
 .skill-label { font-family:var(--font-mono); font-size:9.5px; color:var(--teal); letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; }
 .skill-items { list-style:none; }
 .skill-items li { font-size:12.5px; color:var(--ink-dim); padding:6px 0; border-bottom:1px solid var(--line-soft); }
@@ -1176,10 +1182,10 @@ a { color:inherit; }
 .timeline-note {
   padding:16px 18px;
   margin:16px 0;
-  border:1px solid rgba(201,168,76,.28);
+  border:1px solid rgba(242,185,80,.28);
   border-left:2px solid var(--gold);
   border-radius:0 12px 12px 0;
-  background:rgba(201,168,76,.06);
+  background:rgba(242,185,80,.06);
   color:var(--ink-dim);
   font-size:13px; line-height:1.65;
 }
@@ -1197,7 +1203,7 @@ a { color:inherit; }
   padding:16px 20px;
   border-left:2px solid var(--teal);
   border-radius:0 12px 12px 0;
-  background:rgba(0,201,192,.03);
+  background:rgba(76,201,240,.03);
   color:var(--ink-dim);
   font-size:15px; line-height:1.6;
 }
@@ -1231,14 +1237,14 @@ a { color:inherit; }
 ══════════════════════════════════════════════ */
 .photo-placeholder {
   width:148px; height:148px; border-radius:50%;
-  background:rgba(0,201,192,.07);
+  background:rgba(76,201,240,.07);
   border:2px solid var(--teal);
-  box-shadow:0 0 0 6px rgba(0,201,192,.08), 0 0 28px rgba(0,201,192,.12);
+  box-shadow:0 0 0 6px rgba(76,201,240,.08), 0 0 28px rgba(76,201,240,.12);
   display:flex; align-items:center; justify-content:center;
   margin:0 auto 1.8rem; transition:box-shadow .4s;
   position:relative; overflow:hidden;
 }
-.photo-placeholder:hover { box-shadow:0 0 0 8px rgba(0,201,192,.14), 0 0 40px rgba(0,201,192,.25); }
+.photo-placeholder:hover { box-shadow:0 0 0 8px rgba(76,201,240,.14), 0 0 40px rgba(76,201,240,.25); }
 .photo-ph-inner {
   display:flex; flex-direction:column; align-items:center;
   gap:.5rem; font-family:var(--font-mono); font-size:9px;
@@ -1276,7 +1282,7 @@ a { color:inherit; }
   letter-spacing:.04em;
   transition:color .2s, border-color .2s, background .2s;
 }
-.contact-link:hover { color:var(--teal); border-color:rgba(0,201,192,.5); background:rgba(0,201,192,.05); }
+.contact-link:hover { color:var(--teal); border-color:rgba(76,201,240,.5); background:rgba(76,201,240,.05); }
 .contact-link img.ci { width:1.05em; height:1.05em; flex-shrink:0; }
 .contact-note {
   margin-top:40px;
@@ -1298,13 +1304,13 @@ a { color:inherit; }
   position:absolute; display:none;
   max-width:220px;
   padding:.4rem .6rem;
-  background:rgba(8,13,24,.96);
+  background:rgba(12,17,24,.96);
   border:1px solid var(--teal);
   border-radius:6px;
   font-family:var(--font-mono); font-size:10px;
   color:var(--ink); pointer-events:none; z-index:5;
 }
-.is-grey { color:#8892a0; }
+.is-grey { color:#9aa7b5; }
 
 /* ══════════════════════════════════════════════
    BOTÓN DE DESCARGA
@@ -1313,8 +1319,8 @@ a { color:inherit; }
   position:fixed; bottom:2rem; right:clamp(1rem,4vw,4rem); z-index:150;
   display:flex; align-items:center; gap:.6rem;
   padding:.75rem 1.2rem;
-  background:rgba(0,201,192,.09);
-  border:1px solid rgba(0,201,192,.34);
+  background:rgba(76,201,240,.09);
+  border:1px solid rgba(76,201,240,.34);
   border-radius:9px;
   color:var(--teal);
   font-family:var(--font-mono);
@@ -1322,7 +1328,10 @@ a { color:inherit; }
   cursor:pointer; transition:background .3s, color .3s, box-shadow .3s;
   opacity:0; animation:fadeUp 1s 1s both;
 }
-#btn-download:hover { background:rgba(0,201,192,.18); box-shadow:0 0 20px rgba(0,201,192,.25); }
+#btn-download:hover { background:rgba(76,201,240,.18); box-shadow:0 0 20px rgba(76,201,240,.25); }
+/* Interruptor del template (CV_DOWNLOAD_VISIBLE en cover_html.ts): con el botón
+   apagado viaja el atributo `hidden` y esta regla le gana al display:flex de arriba. */
+#btn-download[hidden] { display:none; }
 
 /* ══════════════════════════════════════════════
    ESTILOS DE IMPRESIÓN — CV plano A4
@@ -1427,6 +1436,22 @@ a { color:inherit; }
   #btn-download, #btn-skip-intro { bottom:1rem; right:1rem; }
 }
 
+/* ══════════════════════════════════════════════
+   INGENIERÍA — acentos de plano técnico (S8)
+   La piel no copia el museo: cambia la voz tipográfica (display serif vs.
+   sans), el acento de las marcas (teal en lugar de gold), la densidad
+   (radios pequeños) y el fondo (grilla de plano). Todo por tokens.
+══════════════════════════════════════════════ */
+.hero-name { font-family: var(--font-display); font-weight:600; letter-spacing:-.01em; }
+.hero-name .hero-last { color: var(--gold); }
+.hero-label::before, .room-number::before { background: var(--gold); }
+.room-title { font-family: var(--font-display); letter-spacing:-.008em; }
+.room-title em { color: var(--teal); }
+.room-subtitle { letter-spacing:.16em; }
+.brand-mark { color: var(--gold); }
+.project-card { border-radius: var(--radius); }
+.skill-block, .entry, .timeline-note { border-radius: var(--radius); }
+
 /* Footer del sitio (#145): link discreto a /clients/ — vars del tema, sin literales de color. */
 .site-footer { display:flex; justify-content:center; padding:28px 16px 36px; }
 .site-footer-link { color:var(--ink-meta); font-size:11px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; }
@@ -1435,7 +1460,7 @@ a { color:inherit; }
   <script type="module" crossorigin src="/src/main.ts"></script>
 </head>
 <body>
-<a href="#room-perfil" class="skip-link">Saltar al contenido</a>
+<a href="#room-perfil" class="skip-link">Ir al contenido</a>
 
 <!-- ── CV PLANO PARA IMPRESIÓN / PDF (oculto en pantalla, visible al imprimir) ── -->
 <div id="print-cv" aria-hidden="true">
@@ -1479,7 +1504,7 @@ a { color:inherit; }
   </div>
 
   <div class="p-section">
-    <h2>Trayectoria</h2>
+    <h2>Trayectoria técnica</h2>
     <div class="p-meta">Empleo, formación y talleres · 1998 – PRESENTE</div>
     <div class="p-subsection">
       <h3 class="p-subhead">Experiencia profesional</h3>
@@ -1720,7 +1745,7 @@ a { color:inherit; }
   </div>
 
   <div class="p-section">
-    <h2>Trajectory</h2>
+    <h2>Technical trajectory</h2>
     <div class="p-meta">Employment, education and workshops · 1998 – PRESENT</div>
     <div class="p-subsection">
       <h3 class="p-subhead">Professional experience</h3>
@@ -1928,17 +1953,15 @@ a { color:inherit; }
       <span class="brand-name">Christian Luciani</span>
     </a>
     <span class="hud-current" id="hud-current">Entrada</span>
-    <nav id="nav" class="hud-nav" aria-label="Salas del museo"
-         data-aria-es="Salas del museo" data-aria-en="Museum rooms">
+    <nav id="nav" class="hud-nav" aria-label="Salas del sistema"
+         data-aria-es="Salas del sistema" data-aria-en="System rooms">
       <a class="nav-dot" href="#hero" data-target="hero" data-label="Entrada" data-label-en="Entrance"><span class="n" aria-hidden="true">00</span><span class="nav-label">Entrada</span></a>
-      <a class="nav-dot" href="#room-proyectos" data-target="room-proyectos" data-label="Marco" data-label-en="Frame"><span class="n" aria-hidden="true">01</span><span class="nav-label">Marco</span></a>
-      <a class="nav-dot" href="#room-bastidor" data-target="room-bastidor" data-label="Bastidor" data-label-en="Stretcher"><span class="n" aria-hidden="true">02</span><span class="nav-label">Bastidor</span></a>
-      <a class="nav-dot" href="#room-competencias" data-target="room-competencias" data-label="Paleta" data-label-en="Palette"><span class="n" aria-hidden="true">03</span><span class="nav-label">Paleta</span></a>
-      <a class="nav-dot" href="#room-experiencia" data-target="room-experiencia" data-label="Friso" data-label-en="Frieze"><span class="n" aria-hidden="true">04</span><span class="nav-label">Friso</span></a>
-      <a class="nav-dot" href="#room-fisica" data-target="room-fisica" data-label="Biblioteca" data-label-en="Library"><span class="n" aria-hidden="true">05</span><span class="nav-label">Biblioteca</span></a>
-      <a class="nav-dot" href="#room-grafo" data-target="room-grafo" data-label="Compás" data-label-en="Compass"><span class="n" aria-hidden="true">06</span><span class="nav-label">Compás</span></a>
-      <a class="nav-dot" href="#room-perfil" data-target="room-perfil" data-label="Autorretrato" data-label-en="Self-Portrait"><span class="n" aria-hidden="true">07</span><span class="nav-label">Autorretrato</span></a>
-      <a class="nav-dot" href="#room-contacto" data-target="room-contacto" data-label="Buzón" data-label-en="Mailbox"><span class="n" aria-hidden="true">08</span><span class="nav-label">Buzón</span></a>
+      <a class="nav-dot" href="#room-proyectos" data-target="room-proyectos" data-label="Producción" data-label-en="Production"><span class="n" aria-hidden="true">01</span><span class="nav-label">Producción</span></a>
+      <a class="nav-dot" href="#room-experiencia" data-target="room-experiencia" data-label="Trayectoria" data-label-en="Trajectory"><span class="n" aria-hidden="true">02</span><span class="nav-label">Trayectoria</span></a>
+      <a class="nav-dot" href="#room-bastidor" data-target="room-bastidor" data-label="Prototipos" data-label-en="Prototypes"><span class="n" aria-hidden="true">03</span><span class="nav-label">Prototipos</span></a>
+      <a class="nav-dot" href="#room-fisica" data-target="room-fisica" data-label="Ciencia" data-label-en="Science" data-rooms="room-fisica room-grafo"><span class="n" aria-hidden="true">04</span><span class="nav-label">Ciencia</span></a>
+      <a class="nav-dot" href="#room-perfil" data-target="room-perfil" data-label="Perfil" data-label-en="Profile"><span class="n" aria-hidden="true">05</span><span class="nav-label">Perfil</span></a>
+      <a class="nav-dot" href="#room-contacto" data-target="room-contacto" data-label="Contacto" data-label-en="Contact"><span class="n" aria-hidden="true">06</span><span class="nav-label">Contacto</span></a>
 </nav>
     <div class="hud-side">
       <button id="btn-lang" type="button" aria-label="Switch language / Cambiar idioma">EN</button>
@@ -1958,8 +1981,11 @@ a { color:inherit; }
   </div>
 </header>
 
-<!-- ── BOTÓN DESCARGA CV (imprimir → guardar como PDF) ── -->
-<button id="btn-download" type="button" aria-label="Descargar CV en PDF">↓ Descargar CV</button>
+<!-- ── BOTÓN DESCARGA CV (imprimir → guardar como PDF) ──
+     Apagado por CV_DOWNLOAD_VISIBLE: sigue en el DOM con el atributo hidden
+     (no se borra de la estructura); la regla #btn-download[hidden] de cada
+     skin css lo oculta. -->
+<button id="btn-download" type="button" aria-label="Descargar CV en PDF" hidden>↓ Descargar CV</button>
 
 <!-- ── BARRA DE PROGRESO ───────────────────────────── -->
 <div id="progress"></div>
@@ -1972,7 +1998,7 @@ a { color:inherit; }
 
 <div id="loader">
   <div id="intro-block">
-    <p id="intro-phrase" class="intro-phrase">Arte Ciencias Filosofía</p>
+    <p id="intro-phrase" class="intro-phrase">Diseño Sistemas Ontologías</p>
   </div>
   <!-- La intro es opcional: la página no. Un control explícito evita depender
        de "clic en cualquier lado" para saltarla. -->
@@ -1991,12 +2017,12 @@ a { color:inherit; }
   <canvas id="hero-canvas" role="img" aria-label="Cubos isométricos pulsantes"></canvas>
 
   <div class="hero-content">
-    <div class="hero-label">Museo de una Trayectoria · 2026</div>
+    <div class="hero-label">Ingeniería de Sistemas · 2026</div>
     <h1 class="hero-name" id="hero-name">
       <span class="hero-first">Christian</span>
       <span class="hero-last">Luciani</span>
     </h1>
-    <p class="hero-tagline">Físico · Inteligencia Sintética · Economía Agéntica</p>
+    <p class="hero-tagline">Arquitecturas · Agentes · Ontologías</p>
 
     <dl class="hero-metrics">
       <div><dt>Kontablo</dt><dd>195<span class="u"> jurisdicciones</span></dd></div>
@@ -2009,7 +2035,7 @@ a { color:inherit; }
     </p>
   </div>
 
-  <div class="hero-scroll">SCROLL PARA RECORRER</div>
+  <div class="hero-scroll">DESPLAZAR PARA RECORRER</div>
   <div class="scroll-line"></div>
 </section>
 <div class="room-divider"></div>
@@ -2020,7 +2046,7 @@ a { color:inherit; }
 ════════════════════════════════════════════════════ -->
 <section id="now" class="now-strip" aria-labelledby="now-title">
   <div class="now-inner">
-    <h2 class="now-title" id="now-title">Ahora</h2>
+    <h2 class="now-title" id="now-title">En curso</h2>
     <ol class="now-list">
       <li class="now-item">
         <time class="now-date" datetime="2026-11-18">2026-11-18</time>
@@ -2069,65 +2095,53 @@ a { color:inherit; }
     .bp-room:hover .bp-name{fill:var(--teal)}
     @media print{#room-plano{display:none}}
   </style>
-  <div class="bp-title" data-scroll="up"><em>Plano</em> del Museo</div>
-  <div class="bp-hint" data-scroll="up" data-delay="1">PLANO DEL MUSEO · ÍNDICE — HAZ CLIC EN UN ESPACIO PARA ENTRAR</div>
-    <svg class="bp-svg" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plano del museo">
+  <div class="bp-title" data-scroll="up"><em>Mapa</em> del Sistema</div>
+  <div class="bp-hint" data-scroll="up" data-delay="1">MAPA DEL SISTEMA · ÍNDICE — HAZ CLIC EN UN MÓDULO PARA ENTRAR</div>
+    <svg class="bp-svg" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Mapa del sistema">
     <rect class="bp-frame" x="30" y="40" width="840" height="490"/>
     <rect class="bp-frame" x="36" y="46" width="828" height="478"/>
 <polyline class="bp-path" points="180,145 450,145 720,145 720,305 450,305 180,305 180,465 450,465 720,465"/>
   <a href="#hero" class="bp-room">
     <rect x="60" y="80" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="78" y="100">SALA</text>
+    <text class="bp-sala" x="78" y="100">MÓDULO</text>
     <text class="bp-num"  x="78" y="130">00</text>
     <text class="bp-name" x="78" y="192">ENTRADA</text>
   </a>
   <a href="#room-proyectos" class="bp-room">
     <rect x="330" y="80" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="348" y="100">SALA</text>
+    <text class="bp-sala" x="348" y="100">MÓDULO</text>
     <text class="bp-num"  x="348" y="130">01</text>
-    <text class="bp-name" x="348" y="192">EL MARCO</text>
-  </a>
-  <a href="#room-bastidor" class="bp-room">
-    <rect x="600" y="80" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="618" y="100">SALA</text>
-    <text class="bp-num"  x="618" y="130">02</text>
-    <text class="bp-name" x="618" y="192">EL BASTIDOR</text>
-  </a>
-  <a href="#room-competencias" class="bp-room">
-    <rect x="60" y="240" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="78" y="260">SALA</text>
-    <text class="bp-num"  x="78" y="290">03</text>
-    <text class="bp-name" x="78" y="352">LA PALETA</text>
+    <text class="bp-name" x="348" y="192">SISTEMAS EN PRODUCCIÓN</text>
   </a>
   <a href="#room-experiencia" class="bp-room">
-    <rect x="330" y="240" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="348" y="260">SALA</text>
-    <text class="bp-num"  x="348" y="290">04</text>
-    <text class="bp-name" x="348" y="352">EL FRISO</text>
+    <rect x="600" y="80" width="240" height="130" rx="2"/>
+    <text class="bp-sala" x="618" y="100">MÓDULO</text>
+    <text class="bp-num"  x="618" y="130">02</text>
+    <text class="bp-name" x="618" y="192">TRAYECTORIA TÉCNICA</text>
+  </a>
+  <a href="#room-bastidor" class="bp-room">
+    <rect x="60" y="240" width="240" height="130" rx="2"/>
+    <text class="bp-sala" x="78" y="260">MÓDULO</text>
+    <text class="bp-num"  x="78" y="290">03</text>
+    <text class="bp-name" x="78" y="352">PROTOTIPOS EN CURSO</text>
   </a>
   <a href="#room-fisica" class="bp-room">
-    <rect x="600" y="240" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="618" y="260">SALA</text>
-    <text class="bp-num"  x="618" y="290">05</text>
-    <text class="bp-name" x="618" y="352">LA BIBLIOTECA</text>
-  </a>
-  <a href="#room-grafo" class="bp-room">
-    <rect x="60" y="400" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="78" y="420">SALA</text>
-    <text class="bp-num"  x="78" y="450">06</text>
-    <text class="bp-name" x="78" y="512">EL COMPÁS</text>
+    <rect x="330" y="240" width="240" height="130" rx="2"/>
+    <text class="bp-sala" x="348" y="260">MÓDULO</text>
+    <text class="bp-num"  x="348" y="290">04</text>
+    <text class="bp-name" x="348" y="352">CIENCIA</text>
   </a>
   <a href="#room-perfil" class="bp-room">
-    <rect x="330" y="400" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="348" y="420">SALA</text>
-    <text class="bp-num"  x="348" y="450">07</text>
-    <text class="bp-name" x="348" y="512">EL AUTORRETRATO</text>
+    <rect x="600" y="240" width="240" height="130" rx="2"/>
+    <text class="bp-sala" x="618" y="260">MÓDULO</text>
+    <text class="bp-num"  x="618" y="290">05</text>
+    <text class="bp-name" x="618" y="352">PERFIL TÉCNICO</text>
   </a>
   <a href="#room-contacto" class="bp-room">
-    <rect x="600" y="400" width="240" height="130" rx="2"/>
-    <text class="bp-sala" x="618" y="420">SALA</text>
-    <text class="bp-num"  x="618" y="450">08</text>
-    <text class="bp-name" x="618" y="512">EL BUZÓN</text>
+    <rect x="60" y="400" width="240" height="130" rx="2"/>
+    <text class="bp-sala" x="78" y="420">MÓDULO</text>
+    <text class="bp-num"  x="78" y="450">06</text>
+    <text class="bp-name" x="78" y="512">CANALES DE CONTACTO</text>
   </a>
   </svg>
 </section>
@@ -2144,24 +2158,11 @@ a { color:inherit; }
 
   <div class="room-content">
     <div class="room-number" data-scroll="up">SALA 01</div>
-    <h2 class="room-title"   data-scroll="zoom-in">El <em>Marco</em></h2>
-    <p class="room-function" data-scroll="up" data-delay="1">Proyectos publicados con repositorio, release o DOI que cualquiera puede abrir y verificar.</p>
-    <div class="room-subtitle" data-scroll="up" data-delay="2">OBRA PUBLICADA · ARTEFACTO AUDITABLE · 3 PROYECTOS</div>
-<div class="project-grid project-grid--pair">
-    <div class="project-card project-card--linked" data-scroll="from-left" data-recencia="2026-08-07">
-
-      <a class="project-card-hit" href="https://github.com/ChristianLuciani/profile-as-code" target="_blank" rel="noopener"
-         aria-label="Abrir profile-as-code" data-aria-es="Abrir profile-as-code" data-aria-en="Open profile-as-code"></a>      <span class="project-status status-active">Publicado · MIT · v0.3.6</span>
-      <div class="project-title"><em>profile-as-code</em> — Motor de perfil spec-first</div>
-      <div class="project-tagline">Motor spec-driven que compila una sola fuente de verdad versionable en todas las superficies públicas del perfil: renderers por plataforma, salida determinista (byte-stable), hechos validados por schema y un ledger de deploy por entrada. Este mismo perfil está generado por él.</div>
-      <div class="project-note">Publicado bajo licencia MIT, con releases etiquetados.</div>
-      <div class="project-note">
-        <a class="pub-doi" href="https://github.com/ChristianLuciani/profile-as-code" target="_blank" rel="noopener">↗ Repositorio</a>
-        <a class="pub-doi" href="https://github.com/ChristianLuciani/profile-as-code/blob/main/docs/ci-cd.md" target="_blank" rel="noopener">↗ Repositorio · ci-cd.md</a>
-      </div>
-    </div>
-
-    <div class="project-card project-card--linked" data-scroll="from-left" data-delay="1" data-recencia="2026-01-27">
+    <h2 class="room-title"   data-scroll="zoom-in">Sistemas en <em>Producción</em></h2>
+    <p class="room-function" data-scroll="up" data-delay="1">Sistemas publicados con repositorio, release o DOI: cualquiera puede abrirlos, ejecutarlos y verificar su comportamiento.</p>
+    <div class="room-subtitle" data-scroll="up" data-delay="2">OBRA PUBLICADA · ARTEFACTO AUDITABLE · 2 PROYECTOS</div>
+<div class="project-grid">
+    <div class="project-card project-card--linked" data-scroll="from-left" data-recencia="2026-01-27">
 
       <a class="project-card-hit" href="https://github.com/ChristianLuciani/accounting-esperanto" target="_blank" rel="noopener"
          aria-label="Abrir Kontablo" data-aria-es="Abrir Kontablo" data-aria-en="Open Kontablo"></a>      <span class="project-status status-active">Publicado · v0.1.0 · Open-source</span>
@@ -2262,178 +2263,6 @@ a { color:inherit; }
 <div class="room-divider"></div>
 
 <!-- ════════════════════════════════════════════════════
-  SALA — El Bastidor (en desarrollo)
-  NOTA: lo que todavía no tiene artefacto público. Cada ficha
-  declara qué le falta para pasar a El Marco.
-════════════════════════════════════════════════════ -->
-<section class="room" id="room-bastidor">
-  <canvas class="room-canvas" id="c-bastidor" role="img" aria-label="Campo fractal tipo Mandelbrot"></canvas>
-
-  <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 02</div>
-    <h2 class="room-title"   data-scroll="zoom-in">El <em>Bastidor</em></h2>
-    <p class="room-function" data-scroll="up" data-delay="1">Proyectos en desarrollo: prototipos, investigaciones e ideas que todavía no tienen un artefacto público.</p>
-    <div class="room-subtitle" data-scroll="up" data-delay="2">EN DESARROLLO · PROTOTIPOS E IDEAS · 8 PROYECTOS</div>
-<div class="project-grid">
-    <div class="project-card" data-scroll="from-left" data-recencia="2026-07-24">
-      <span class="project-status status-private">En diseño · Sin artefacto público</span>
-      <div class="project-title"><em>Topia</em> — Motor editorial de newsletter</div>
-      <div class="project-tagline">De la distopía a eutopías alcanzables: newsletter con rigor epistémico — un ensayo a la vez, cada claim con fuente, cada tesis falsable. Mapea el camino a la soberanía tecnológica, la cognición colectiva y las economías regenerativas.</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> el primer número publicado.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="1" data-recencia="2026-05-24">
-      <span class="project-status status-private">En diseño · Sin artefacto público</span>
-      <div class="project-title"><em>CLAPPS.AI</em> — Comprehensive Learning Applications</div>
-      <div class="project-tagline">Plataforma de desarrollo humano autodidacta — contrapunto al modelo LMS tradicional. Soporte estructurado y dinámico para el desarrollo de habilidades a largo plazo. Referente más cercano: NotebookLM, pero sin progresión estructurada de competencias.</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> primer contenido real (Noesis y Noetix) y una versión navegable.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="2" data-recencia="2026-04-24">
-      <span class="project-status status-private">Activo · Sin artefacto público</span>
-      <div class="project-title"><em>Nelson Companion</em> — PWA de voz asistida</div>
-      <div class="project-tagline">PWA guiada por voz para mi padre (afasia post-ACV). Offline-first, cero telemetría.</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> repositorio público y licencia — el uso ya es real.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="3" data-recencia="2026-03-09">
-      <span class="project-status status-private">Experimental · Sin artefacto público</span>
-      <div class="project-title"><em>Esteléctica</em> — Epistemología del Diálogo Poli-dialéctico Destilado</div>
-      <div class="project-tagline">Propuesta filosófica y arquitectura de software sobre la naturaleza del conocimiento colectivo en la era de la cognición sintética. Modelo Tronco/Rizoma: el rizoma explora libremente; el par humano-cognición sintética destila hacia el Tronco. Integra Noesis y Noetix.</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> el paper (es candidata a publicación académica); el repositorio es privado.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="4" data-recencia="2026-03-07">
-      <span class="project-status status-private">Activo · Sin artefacto público</span>
-      <div class="project-title"><em>ZENTROPY</em> — Zero Entropy Intelligence Station</div>
-      <div class="project-tagline">Sistema operativo cognitivo personal — captura, destila y organiza conversaciones con cognición sintética. Resuelve la entropía dialéctica: los destellos de claridad se guardan en base de datos estructurada (Supabase). Ingesta universal: Claude JSON/ZIP, ChatGPT, Markdown.</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> repositorio público con licencia y release — el schema, la ingesta y la arquitectura multi-tenant ya existen.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="5" data-recencia="2019-01-01">
-      <span class="project-status status-paused">Mantenido · Sin artefacto público</span>
-      <div class="project-title"><em>Physics Lab Book</em> — Laboratorio de física interactivo</div>
-      <div class="project-tagline">36 guías interactivas HTML5 de laboratorio de física universitaria — originalmente escritas para USFQ (ingenierías, ciencias de la salud, ciencias puras).</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> repositorio público (hoy privado); las 36 guías y su uso en USFQ ya existen.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="5" data-recencia="">
-      <span class="project-status status-private">Experimental · Sin artefacto público</span>
-      <div class="project-title"><em>NOOS</em> — Natural Organization Operating System</div>
-      <div class="project-tagline">Reducir la entropía organizacional mediante cognición sintética distribuida y grafos de conocimiento. Las organizaciones modeladas como sistemas termodinámicos de alta/baja entropía. Destino: consultoría de alto valor para organizaciones en transición digital.</div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> el marco conceptual como publicación; hoy es investigación privada.</div>
-    </div>
-
-    <div class="project-card" data-scroll="from-left" data-delay="5" data-recencia="">
-      <span class="project-status status-private">Activo · Sin artefacto público</span>
-      <div class="project-title"><em>Upstream Open Source Contributions</em> — Contribuciones upstream</div>
-      <div class="project-tagline">Cada PR mergeado es infraestructura que pertenece a todos. Contribuciones upstream al ecosistema de IA agéntica — AionCore (agente Pi como ACP built-in), pi-acp (session/delete según spec ACP), AionUi (logos theme-aware), Ollama a agentes ACP locales.</div>
-      <div class="project-note">
-        <a class="pub-doi" href="https://github.com/iOfficeAI/AionCore/pull/618" target="_blank" rel="noopener">↗ Repositorio · 618</a>
-        <a class="pub-doi" href="https://github.com/svkozak/pi-acp/pull/76" target="_blank" rel="noopener">↗ Repositorio · 76</a>
-        <a class="pub-doi" href="https://github.com/iOfficeAI/AionCore/pull/626" target="_blank" rel="noopener">↗ Repositorio · 626</a>
-        <a class="pub-doi" href="https://github.com/iOfficeAI/AionUi/pull/3614" target="_blank" rel="noopener">↗ Repositorio · 3614</a>
-      </div>
-      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> un artefacto propio declarado en artifactRefs — hoy su producción son PRs upstream, listados en la evidencia del SSOT.</div>
-    </div>
-</div>
-    <p class="room-closing" data-scroll="up">
-      Ninguna ficha de esta sala declara todavía un artefacto en el SSOT que la gradúe a El Marco — una ya enlaza material público — y cada una dice qué le falta.
-    </p>
-
-  </div><!-- /room-content -->
-</section>
-<div class="room-divider"></div>
-
-<!-- ════════════════════════════════════════════════════
-  SALA — Competencias
-════════════════════════════════════════════════════ -->
-<section class="room" id="room-competencias">
-  <canvas class="room-canvas" id="c-comp" role="img" aria-label="Triángulo de Sierpinski"></canvas>
-
-  <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 03</div>
-    <h2 class="room-title"   data-scroll="zoom-in">La <em>Paleta</em></h2>
-    <p class="room-function" data-scroll="up" data-delay="1">Competencias y herramientas: inteligencia sintética, codificación agéntica, soberanía tecnológica, open source e idiomas.</p>
-    <div class="room-subtitle" data-scroll="up" data-delay="2">INTELIGENCIA SINTÉTICA · SOBERANÍA · OPEN SOURCE · IDIOMAS</div>
-
-    <div class="skills-grid" data-scroll="from-center">
-      <div class="skill-block">
-        <div class="skill-label">Código Sintético · Agentes</div>
-        <ul class="skill-items">
-          <li>Orquestación de agentes y cognición sintética</li>
-          <li>Protocolos agénticos · MCP · ACP · A2A</li>
-          <li>Tutores socráticos · IA educativa (Drahma)</li>
-          <li>Ingeniería de contexto (RAG)</li>
-        </ul>
-      </div>
-      <div class="skill-block">
-        <div class="skill-label">Codificación Agéntica</div>
-        <ul class="skill-items">
-          <li>Desarrollo de software guiado por agentes</li>
-          <li>Producto desde SPEC + TDD con agentes</li>
-          <li>Mantenimiento e integración asistidos por IA</li>
-        </ul>
-      </div>
-      <div class="skill-block">
-        <div class="skill-label">Soberanía Tecnológica</div>
-        <ul class="skill-items">
-          <li>Self-hosting · infraestructura propia</li>
-          <li>Inferencia soberana (LiteLLM · Ollama · cascada $0-primero)</li>
-          <li>ERPNext self-hosted · ERP y contabilidad sin SaaS propietario</li>
-          <li>Privacidad y datos propios (multi-tenant)</li>
-          <li>Linux · macOS</li>
-        </ul>
-      </div>
-      <div class="skill-block">
-        <div class="skill-label">Open Source</div>
-        <ul class="skill-items">
-          <li><a class="pub-doi" href="https://github.com/iOfficeAI/AionCore/pull/618" target="_blank" rel="noopener noreferrer">AionCore · Agente Pi como built-in ACP ↗</a></li>
-          <li><a class="pub-doi" href="https://github.com/svkozak/pi-acp/pull/76" target="_blank" rel="noopener noreferrer">pi-acp · session/delete ACP lifecycle ↗</a></li>
-          <li><a class="pub-doi" href="https://github.com/iOfficeAI/AionUi/pull/3614" target="_blank" rel="noopener noreferrer">AionUi · Theme-aware monochrome logos (merged) ↗</a></li>
-          <li>Publicación Kontablo · BSL 1.1 → Apache 2.0</li>
-        </ul>
-      </div>
-      <div class="skill-block">
-        <div class="skill-label">Plataformas & Ecosistema</div>
-        <ul class="skill-items">
-          <li>ERPNext · Zoho ERP</li>
-          <li>Supabase · Chatwoot</li>
-          <li>Poe</li>
-        </ul>
-      </div>
-      <div class="skill-block">
-        <div class="skill-label">Ciencias</div>
-        <ul class="skill-items">
-          <li>Sistemas complejos</li>
-          <li>Difractometría de rayos X</li>
-          <li>Seguridad radiológica</li>
-        </ul>
-      </div>
-      <div class="skill-block">
-        <div class="skill-label">Idiomas</div>
-        <ul class="skill-items">
-          <li>Español — nativo</li>
-          <li>Inglés — intermedio</li>
-          <li>Francés — B1</li>
-        </ul>
-      </div>
-    </div>
-
-<div class="room-footnote">
-      <div class="room-number">INTERESES</div>
-      <p class="interests" data-scroll="zoom-in">
-        Escalada en roca · Montañismo · Cine asiático · Neurociencias ·
-        Consecuencias filosóficas de la cognición sintética post-humana · Nutrición · Meditación ·
-        <span class="hl">La naturaleza cognitiva de los seres orgánicos en un mundo de cognición sintética.</span>
-      </p>
-    </div>
-  </div>
-</section>
-<div class="room-divider"></div>
-
-
-<!-- ════════════════════════════════════════════════════
 
 
 
@@ -2443,9 +2272,9 @@ a { color:inherit; }
   <canvas class="room-canvas" id="c-exp" role="img" aria-label="Patrón de interferencia de doble fuente"></canvas>
 
   <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 04</div>
-    <h2 class="room-title"   data-scroll="zoom-in">El <em>Friso</em></h2>
-    <p class="room-function" data-scroll="up" data-delay="1">Trayectoria: empleo, formación y talleres, de 1998 al presente.</p>
+    <div class="room-number" data-scroll="up">SALA 02</div>
+    <h2 class="room-title"   data-scroll="zoom-in">Trayectoria <em>Técnica</em></h2>
+    <p class="room-function" data-scroll="up" data-delay="1">Trayectoria técnica: empleo, formación y talleres aplicados a sistemas, docencia y producción.</p>
     <div class="room-subtitle" data-scroll="up" data-delay="2">TRAYECTORIA · 1998 – PRESENTE</div>
 
     <div class="two-col">
@@ -2642,14 +2471,98 @@ a { color:inherit; }
 
 
 <!-- ════════════════════════════════════════════════════
+  SALA — El Bastidor (en desarrollo)
+  NOTA: lo que todavía no tiene artefacto público. Cada ficha
+  declara qué le falta para pasar a El Marco.
+════════════════════════════════════════════════════ -->
+<section class="room" id="room-bastidor">
+  <canvas class="room-canvas" id="c-bastidor" role="img" aria-label="Campo fractal tipo Mandelbrot"></canvas>
+
+  <div class="room-content">
+    <div class="room-number" data-scroll="up">SALA 03</div>
+    <h2 class="room-title"   data-scroll="zoom-in">Prototipos en <em>Curso</em></h2>
+    <p class="room-function" data-scroll="up" data-delay="1">Sistemas en construcción: prototipos, investigaciones e ideas que todavía no tienen un artefacto público.</p>
+    <div class="room-subtitle" data-scroll="up" data-delay="2">EN DESARROLLO · PROTOTIPOS E IDEAS · 8 PROYECTOS</div>
+<div class="project-grid">
+    <div class="project-card" data-scroll="from-left" data-recencia="2026-07-24">
+      <span class="project-status status-private">En diseño · Sin artefacto público</span>
+      <div class="project-title"><em>Topia</em> — Motor editorial de newsletter</div>
+      <div class="project-tagline">De la distopía a eutopías alcanzables: newsletter con rigor epistémico — un ensayo a la vez, cada claim con fuente, cada tesis falsable. Mapea el camino a la soberanía tecnológica, la cognición colectiva y las economías regenerativas.</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> el primer número publicado.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="1" data-recencia="2026-05-24">
+      <span class="project-status status-private">En diseño · Sin artefacto público</span>
+      <div class="project-title"><em>CLAPPS.AI</em> — Comprehensive Learning Applications</div>
+      <div class="project-tagline">Plataforma de desarrollo humano autodidacta — contrapunto al modelo LMS tradicional. Soporte estructurado y dinámico para el desarrollo de habilidades a largo plazo. Referente más cercano: NotebookLM, pero sin progresión estructurada de competencias.</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> primer contenido real (Noesis y Noetix) y una versión navegable.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="2" data-recencia="2026-04-24">
+      <span class="project-status status-private">Activo · Sin artefacto público</span>
+      <div class="project-title"><em>Nelson Companion</em> — PWA de voz asistida</div>
+      <div class="project-tagline">PWA guiada por voz para mi padre (afasia post-ACV). Offline-first, cero telemetría.</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> repositorio público y licencia — el uso ya es real.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="3" data-recencia="2026-03-09">
+      <span class="project-status status-private">Experimental · Sin artefacto público</span>
+      <div class="project-title"><em>Esteléctica</em> — Epistemología del Diálogo Poli-dialéctico Destilado</div>
+      <div class="project-tagline">Propuesta filosófica y arquitectura de software sobre la naturaleza del conocimiento colectivo en la era de la cognición sintética. Modelo Tronco/Rizoma: el rizoma explora libremente; el par humano-cognición sintética destila hacia el Tronco. Integra Noesis y Noetix.</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> el paper (es candidata a publicación académica); el repositorio es privado.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="4" data-recencia="2026-03-07">
+      <span class="project-status status-private">Activo · Sin artefacto público</span>
+      <div class="project-title"><em>ZENTROPY</em> — Zero Entropy Intelligence Station</div>
+      <div class="project-tagline">Sistema operativo cognitivo personal — captura, destila y organiza conversaciones con cognición sintética. Resuelve la entropía dialéctica: los destellos de claridad se guardan en base de datos estructurada (Supabase). Ingesta universal: Claude JSON/ZIP, ChatGPT, Markdown.</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> repositorio público con licencia y release — el schema, la ingesta y la arquitectura multi-tenant ya existen.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="5" data-recencia="2019-01-01">
+      <span class="project-status status-paused">Mantenido · Sin artefacto público</span>
+      <div class="project-title"><em>Physics Lab Book</em> — Laboratorio de física interactivo</div>
+      <div class="project-tagline">36 guías interactivas HTML5 de laboratorio de física universitaria — originalmente escritas para USFQ (ingenierías, ciencias de la salud, ciencias puras).</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> repositorio público (hoy privado); las 36 guías y su uso en USFQ ya existen.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="5" data-recencia="">
+      <span class="project-status status-private">Experimental · Sin artefacto público</span>
+      <div class="project-title"><em>NOOS</em> — Natural Organization Operating System</div>
+      <div class="project-tagline">Reducir la entropía organizacional mediante cognición sintética distribuida y grafos de conocimiento. Las organizaciones modeladas como sistemas termodinámicos de alta/baja entropía. Destino: consultoría de alto valor para organizaciones en transición digital.</div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> el marco conceptual como publicación; hoy es investigación privada.</div>
+    </div>
+
+    <div class="project-card" data-scroll="from-left" data-delay="5" data-recencia="">
+      <span class="project-status status-private">Activo · Sin artefacto público</span>
+      <div class="project-title"><em>Upstream Open Source Contributions</em> — Contribuciones upstream</div>
+      <div class="project-tagline">Cada PR mergeado es infraestructura que pertenece a todos. Contribuciones upstream al ecosistema de IA agéntica — AionCore (agente Pi como ACP built-in), pi-acp (session/delete según spec ACP), AionUi (logos theme-aware), Ollama a agentes ACP locales.</div>
+      <div class="project-note">
+        <a class="pub-doi" href="https://github.com/iOfficeAI/AionCore/pull/618" target="_blank" rel="noopener">↗ Repositorio · 618</a>
+        <a class="pub-doi" href="https://github.com/svkozak/pi-acp/pull/76" target="_blank" rel="noopener">↗ Repositorio · 76</a>
+        <a class="pub-doi" href="https://github.com/iOfficeAI/AionCore/pull/626" target="_blank" rel="noopener">↗ Repositorio · 626</a>
+        <a class="pub-doi" href="https://github.com/iOfficeAI/AionUi/pull/3614" target="_blank" rel="noopener">↗ Repositorio · 3614</a>
+      </div>
+      <div class="project-falta"><span class="project-falta-label">Para publicarse</span> un artefacto propio declarado en artifactRefs — hoy su producción son PRs upstream, listados en la evidencia del SSOT.</div>
+    </div>
+</div>
+    <p class="room-closing" data-scroll="up">
+      Ninguna ficha de esta sala declara todavía un artefacto en el SSOT que la gradúe a El Marco — una ya enlaza material público — y cada una dice qué le falta.
+    </p>
+
+  </div><!-- /room-content -->
+</section>
+<div class="room-divider"></div>
+
+<!-- ════════════════════════════════════════════════════
   SALA — La Biblioteca (Publicaciones y Preprints)
 ════════════════════════════════════════════════════ -->
 <section class="room room--alt" id="room-fisica">
   <canvas class="room-canvas" id="c-fisica" role="img" aria-label="Ilusión de serpientes rotantes"></canvas>
 
   <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 05</div>
-    <h2 class="room-title"   data-scroll="zoom-out">La <em>Biblioteca</em></h2>
+    <div class="room-number" data-scroll="up">SALA 04</div>
+    <h2 class="room-title"   data-scroll="zoom-out">Publicaciones <em>Científicas</em></h2>
     <p class="room-function" data-scroll="up" data-delay="1">Publicaciones científicas y preprints, con DOI y enlace a la fuente.</p>
     <div class="room-subtitle" data-scroll="up" data-delay="2">PUBLICACIONES CIENTÍFICAS · PREPRINTS · 2006–2026</div>
 
@@ -2777,12 +2690,12 @@ a { color:inherit; }
 ════════════════════════════════════════════════════ -->
 <section class="room" id="room-grafo">
   <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 06</div>
-    <h2 class="room-title"   data-scroll="zoom-in">El <em>Compás</em></h2>
-    <p class="room-function" data-scroll="up" data-delay="1">Mapa de relaciones entre áreas, proyectos y publicaciones.</p>
+    <div class="room-number" data-scroll="up">SALA 04</div>
+    <h2 class="room-title"   data-scroll="zoom-in">Mapa de <em>Sistemas</em></h2>
+    <p class="room-function" data-scroll="up" data-delay="1">Grafo de dependencias entre sistemas, áreas y publicaciones.</p>
     <div class="room-subtitle" data-scroll="up" data-delay="2">RED · ÁREAS · PROYECTOS · CONEXIONES · 2026</div>
     <p class="graph-lede" data-scroll="up" data-delay="2">
-      No solo amplitud: la conexión entre áreas, trabajos y proyectos.
+      Dependencias, no sólo amplitud: qué sostiene qué en el sistema.
       <span class="hl-gold">Dorado</span>, publicado · <span class="hl">Teal</span>, en desarrollo · <span class="is-grey">gris</span>, todavía una idea.
     </p>
     <div id="graph-stage" class="graph-stage">
@@ -2800,9 +2713,9 @@ a { color:inherit; }
   <canvas class="room-canvas" id="c-necker" role="img" aria-label="Cuadrícula de cubo de Necker"></canvas>
 
   <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 07</div>
-    <h2 class="room-title"   data-scroll="zoom-in">El <em>Autorretrato</em></h2>
-    <p class="room-function" data-scroll="up" data-delay="1">Quién soy, qué estudié, qué me interesa y desde dónde trabajo.</p>
+    <div class="room-number" data-scroll="up">SALA 05</div>
+    <h2 class="room-title"   data-scroll="zoom-in">Perfil <em>Técnico</em></h2>
+    <p class="room-function" data-scroll="up" data-delay="1">Quién soy, qué construí y desde qué supuestos trabajo.</p>
     <div class="room-subtitle" data-scroll="up" data-delay="2">PERFIL PROFESIONAL · CUENCA, ECUADOR</div>
 
     <div class="profile-grid">
@@ -2864,8 +2777,8 @@ a { color:inherit; }
         </div>
 
         <div class="quote-block" data-scroll="zoom-in" data-delay="3">
-          La física me enseñó a ver patrones donde otros ven ruido.<br>
-          El cine me enseñó a hacer ese patrón visible para otros.
+          La física me enseñó a descomponer un sistema antes de optimizarlo.<br>
+          El cine me enseñó a hacer que ese sistema funcione para otros.
         </div>
 
         <div class="entry" data-scroll="from-right" data-delay="3">
@@ -2885,8 +2798,8 @@ a { color:inherit; }
 ════════════════════════════════════════════════════ -->
 <section class="room room--alt room--contact" id="room-contacto">
   <div class="room-content">
-    <div class="room-number" data-scroll="up">SALA 08</div>
-    <h2 class="room-title"   data-scroll="zoom-out">El <em>Buzón</em></h2>
+    <div class="room-number" data-scroll="up">SALA 06</div>
+    <h2 class="room-title"   data-scroll="zoom-out">Canales de <em>Contacto</em></h2>
     <p class="room-function" data-scroll="up" data-delay="1">Cómo escribirme o encontrarme en la web.</p>
     <div class="room-subtitle" data-scroll="up" data-delay="2">CONTACTO · REDES · INVESTIGACIÓN</div>
 
@@ -2914,10 +2827,97 @@ a { color:inherit; }
     </div>
 
     <div class="contact-note" data-scroll="up" data-delay="4">
-      La naturaleza de los seres cognitivos y su interacción · emergencia de la inteligencia universal
+      Sistemas cognitivos y su interacción · emergencia de la inteligencia universal
     </div>
   </div>
 </section>
+
+
+<!-- ════════════════════════════════════════════════════
+  SALA — Competencias
+════════════════════════════════════════════════════ -->
+<section class="room room--hidden" id="room-competencias">
+  <canvas class="room-canvas" id="c-comp" role="img" aria-label="Triángulo de Sierpinski"></canvas>
+
+  <div class="room-content">
+    <h2 class="room-title"   data-scroll="zoom-in">Herramientas y <em>Capacidades</em></h2>
+    <p class="room-function" data-scroll="up" data-delay="1">Herramientas y capacidades: ingeniería de software, sistemas, datos, infraestructura e idiomas.</p>
+    <div class="room-subtitle" data-scroll="up" data-delay="2">INTELIGENCIA SINTÉTICA · SOBERANÍA · OPEN SOURCE · IDIOMAS</div>
+
+    <div class="skills-grid" data-scroll="from-center">
+      <div class="skill-block">
+        <div class="skill-label">Código Sintético · Agentes</div>
+        <ul class="skill-items">
+          <li>Orquestación de agentes y cognición sintética</li>
+          <li>Protocolos agénticos · MCP · ACP · A2A</li>
+          <li>Tutores socráticos · IA educativa (Drahma)</li>
+          <li>Ingeniería de contexto (RAG)</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Codificación Agéntica</div>
+        <ul class="skill-items">
+          <li>Desarrollo de software guiado por agentes</li>
+          <li>Producto desde SPEC + TDD con agentes</li>
+          <li>Mantenimiento e integración asistidos por IA</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Soberanía Tecnológica</div>
+        <ul class="skill-items">
+          <li>Self-hosting · infraestructura propia</li>
+          <li>Inferencia soberana (LiteLLM · Ollama · cascada $0-primero)</li>
+          <li>ERPNext self-hosted · ERP y contabilidad sin SaaS propietario</li>
+          <li>Privacidad y datos propios (multi-tenant)</li>
+          <li>Linux · macOS</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Open Source</div>
+        <ul class="skill-items">
+          <li><a class="pub-doi" href="https://github.com/iOfficeAI/AionCore/pull/618" target="_blank" rel="noopener noreferrer">AionCore · Agente Pi como built-in ACP ↗</a></li>
+          <li><a class="pub-doi" href="https://github.com/svkozak/pi-acp/pull/76" target="_blank" rel="noopener noreferrer">pi-acp · session/delete ACP lifecycle ↗</a></li>
+          <li><a class="pub-doi" href="https://github.com/iOfficeAI/AionUi/pull/3614" target="_blank" rel="noopener noreferrer">AionUi · Theme-aware monochrome logos (merged) ↗</a></li>
+          <li>Publicación Kontablo · BSL 1.1 → Apache 2.0</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Plataformas & Ecosistema</div>
+        <ul class="skill-items">
+          <li>ERPNext · Zoho ERP</li>
+          <li>Supabase · Chatwoot</li>
+          <li>Poe</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Ciencias</div>
+        <ul class="skill-items">
+          <li>Sistemas complejos</li>
+          <li>Difractometría de rayos X</li>
+          <li>Seguridad radiológica</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Idiomas</div>
+        <ul class="skill-items">
+          <li>Español — nativo</li>
+          <li>Inglés — intermedio</li>
+          <li>Francés — B1</li>
+        </ul>
+      </div>
+    </div>
+
+<div class="room-footnote">
+      <div class="room-number">INTERESES</div>
+      <p class="interests" data-scroll="zoom-in">
+        Escalada en roca · Montañismo · Cine asiático · Neurociencias ·
+        Consecuencias filosóficas de la cognición sintética post-humana · Nutrición · Meditación ·
+        <span class="hl">La naturaleza cognitiva de los seres orgánicos en un mundo de cognición sintética.</span>
+      </p>
+    </div>
+  </div>
+</section>
+<div class="room-divider"></div>
 
 
 <!-- ════════════════════════════════════════════════════

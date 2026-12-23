@@ -115,8 +115,8 @@ const GROUPS: readonly RoomGroup[] = [
 
 export const ingenieria: NarrativeManifest = {
   id: "ingenieria",
-  // Publica en /ingenieria/ dentro del mismo artefacto (SPEC §8 FASE 5.5).
-  path: "ingenieria",
+  // Tema default: publica en la raíz del sitio (SPEC §8 FASE 5.5).
+  path: "",
   // Misma dirección de deploy que el default: hay UN bundle y UN root de
   // assets. `SITE_ORIGIN`/`SITE_BASE` la overridean al construir.
   site: { origin: DEFAULT_ORIGIN, base: "" },

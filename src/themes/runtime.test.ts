@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { activeNarrative, activeRooms, activateTheme } from "./index.ts";
+import { DEFAULT_THEME, activeNarrative, activeRooms, activateTheme } from "./index.ts";
 import { copyPairs, t } from "../content/copy.ts";
 import { mapExtra, navDotsHtml, roomEnList } from "../cv/render.ts";
 import { introPhrases } from "../cv/intro.ts";
@@ -20,7 +20,7 @@ import { bootTheme, documentThemeId } from "../ts/app/theme.ts";
  */
 
 afterEach(() => {
-  activateTheme("museo");
+  activateTheme(DEFAULT_THEME);
 });
 
 function fakeDocument(theme?: string): Document {
@@ -38,8 +38,8 @@ describe("runtime — identidad del tema", () => {
 
   it("sin data-theme resuelve el tema default", () => {
     expect(documentThemeId(fakeDocument())).toBeUndefined();
-    expect(bootTheme(fakeDocument()).id).toBe("museo");
-    expect(activeNarrative().id).toBe("museo");
+    expect(bootTheme(fakeDocument()).id).toBe(DEFAULT_THEME);
+    expect(activeNarrative().id).toBe(DEFAULT_THEME);
   });
 
   it("un id desconocido falla en vez de publicar el default en silencio", () => {

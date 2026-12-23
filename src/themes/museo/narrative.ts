@@ -1,7 +1,7 @@
 /**
  * NARRATIVA DEL TEMA `museo` (SPEC §5.4 · ADR-001).
  *
- * El tema default es DATOS: toma la estructura de `SALAS`, el pack de copy del
+ * La narrativa es DATOS: toma la estructura de `SALAS`, el pack de copy del
  * tema y su mapa de ilusiones, y declara la metadata que S5 proyectará a
  * title/og/twitter/canonical. No crea hechos ni duplica valores: cada pieza
  * tiene una sola fuente.
@@ -24,8 +24,8 @@ import { MUSEO_ILLUSIONS } from "./illusions.ts";
 
 export const museo: NarrativeManifest = {
   id: "museo",
-  // Tema default: publica en la raíz del sitio.
-  path: "",
+  // Ya no es el default: publica en /museo/ dentro del mismo artefacto.
+  path: "museo",
   // Dirección del tema (SPEC §8 FASE 5.5): `SITE_ORIGIN`/`SITE_BASE` la
   // overridean al construir, para migrar de dominio o de prefijo sin tocar el
   // tema.

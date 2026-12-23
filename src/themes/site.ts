@@ -25,7 +25,7 @@
  */
 import type { NarrativeManifest } from "./types.ts";
 
-/** Origen canónico del sitio (default del tema `museo`). */
+/** Origen canónico del sitio (el que declaran todos los temas del registro). */
 export const DEFAULT_ORIGIN = "https://christianluciani.github.io";
 
 /** Dirección publicada de una página: origen + prefijo de deploy + path. */

@@ -40,7 +40,7 @@ export const THEMES: Readonly<typeof registry> = Object.freeze(registry);
 export type ThemeId = keyof typeof THEMES;
 
 /** Tema por defecto: publica en la raíz (`path: ""`). */
-export const DEFAULT_THEME: ThemeId = "museo";
+export const DEFAULT_THEME: ThemeId = "ingenieria";
 
 /** Ids registrados, en el orden de declaración. */
 export function themeIds(): ThemeId[] {

@@ -25,7 +25,14 @@ import { printCvHtml } from "./print_cv_html";
 import { PRINT_LOGO_PATH, PRINT_RULE_COLOR } from "./print-tokens";
 import { SKIN_SOURCE, emitSkinCss, tokenDeclarations } from "../themes/museo/skin.ts";
 import { skinCss, skinFor } from "../themes/skin.ts";
-import { themeIds } from "../themes/index.ts";
+import { activateTheme, themeIds } from "../themes/index.ts";
+
+// printCvHtml y printCvCuration leen la curación ACTIVA. Este archivo fija el
+// contrato del print-CV bajo la curación de `museo` (EXPERIENCE_SECTIONS de
+// curation/museo, «Trayectoria»): instala ese tema explícitamente en vez de
+// depender de cuál sea el default del registro. Se activa ANTES de los const
+// de abajo (HTML, EN_CURATION) para que rendericen bajo museo.
+activateTheme("museo");
 
 const profile = PROFILE as unknown as CvProfile;
 const HTML = printCvHtml(profile);

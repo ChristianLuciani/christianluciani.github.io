@@ -4,11 +4,11 @@ import { assembleHtml } from "../templates/index.ts";
 import { bootTheme } from "../ts/app/theme.ts";
 import { AA_DEBT as VARIANT_DEBT, SKIN_CONTRAST_PAIRS as VARIANT_PAIRS } from "./ingenieria-nocturno/contrast.ts";
 import { AA_DEBT as BASE_DEBT, SKIN_CONTRAST_PAIRS as BASE_PAIRS } from "./ingenieria/contrast.ts";
-import { THEMES, activateTheme, activeRooms, buildThemes, resolveTheme, themeIds } from "./index.ts";
+import { DEFAULT_THEME, THEMES, activateTheme, activeRooms, buildThemes, resolveTheme, themeIds } from "./index.ts";
 import { skinFor } from "./skin.ts";
 
 afterEach(() => {
-  activateTheme("museo");
+  activateTheme(DEFAULT_THEME);
 });
 
 /**

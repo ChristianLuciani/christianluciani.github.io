@@ -3,6 +3,7 @@ import { sectionsOf } from "../../../tools/golden/sections.ts";
 import { clavesDePublicaciones } from "../../data/publicaciones.ts";
 import { publicados, enDesarrollo } from "../../data/proyectos.ts";
 import { assembleHtml } from "../../templates/index.ts";
+import { museo } from "../../themes/museo/narrative.ts";
 import { MUSEO_CURATION } from "./museo.ts";
 import { factId } from "./keys.ts";
 
@@ -22,7 +23,9 @@ import { factId } from "./keys.ts";
  * como paridad render ↔ proyección.
  */
 
-const HTML = assembleHtml();
+// Paridad DOM ↔ MUSEO_CURATION: el render tiene que ser el de ESE tema (el
+// default del registro ya no es museo), no el del default.
+const HTML = assembleHtml({ theme: museo });
 const SECCIONES = sectionsOf(HTML);
 const seccion = (nombre: string): string => {
   const found = SECCIONES.find((item) => item.name === nombre);

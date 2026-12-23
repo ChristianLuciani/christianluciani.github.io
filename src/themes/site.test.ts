@@ -20,10 +20,10 @@ import type { NarrativeManifest } from "./types.ts";
  * compartan prefijo. El publicador se prueba en `src/artifact/pages.test.ts`.
  */
 
-const museo = THEMES[DEFAULT_THEME];
+const def = THEMES[DEFAULT_THEME];
 
 function themeWith(patch: Partial<NarrativeManifest>): NarrativeManifest {
-  return { ...museo, ...patch };
+  return { ...def, ...patch };
 }
 
 describe("site — origen", () => {
@@ -90,7 +90,7 @@ describe("site — path del tema", () => {
 
 describe("site — dirección de un tema", () => {
   it("sale del manifest del tema cuando no hay overrides", () => {
-    expect(resolveThemeAddress(museo, {})).toEqual({
+    expect(resolveThemeAddress(def, {})).toEqual({
       origin: DEFAULT_ORIGIN,
       base: "",
       path: ""

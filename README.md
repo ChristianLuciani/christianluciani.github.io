@@ -2,7 +2,7 @@
 
 CV interactivo diseñado como recorrido museográfico, con ilusiones ópticas animadas y scroll cinematográfico. Repositorio y sitio de GitHub Pages.
 
-El mismo contenido factual (SSOT) se publica en **tres versiones**: el museo (default), una mirada de ingeniería y su variante nocturna. Cambia la narrativa y la piel, nunca los hechos ni la curación de otro tema.
+El mismo contenido factual (SSOT) se publica en **tres versiones**: una mirada de ingeniería (default), el museo y la variante nocturna de ingeniería. Cambia la narrativa y la piel, nunca los hechos ni la curación de otro tema.
 
 El mark animado del sitio se llama **Espirángulo** (espiral + triángulo).
 
@@ -16,8 +16,8 @@ runtime y el clock viven en este repo.
 
 | Versión | URL | Narrativa | Piel |
 |---|---|---|---|
-| **Museo** (default) | https://christianluciani.github.io/ | `museo` — recorrido museográfico de 8 salas | `src/themes/museo/skin.css` |
-| **Ingeniería** | https://christianluciani.github.io/ingenieria/ | `ingenieria` — reordenada, «Ciencia» agrupa Física+Grafo, competencias oculta, `profile-as-code` excluido | `src/themes/ingenieria/skin.css` |
+| **Ingeniería** (default) | https://christianluciani.github.io/ | `ingenieria` — reordenada, «Ciencia» agrupa Física+Grafo, competencias oculta, `profile-as-code` excluido | `src/themes/ingenieria/skin.css` |
+| **Museo** | https://christianluciani.github.io/museo/ | `museo` — recorrido museográfico de 8 salas | `src/themes/museo/skin.css` |
 | **Ingeniería nocturna** | https://christianluciani.github.io/ingenieria-nocturno/ | la MISMA de ingeniería, por referencia (`variantOf`) | `src/themes/ingenieria-nocturno/skin.css` |
 
 El «switch» es la **URL**: no hay conmutador de tema en runtime en producción (ADR-001 §8). `SITE_THEME=<id>` aísla un tema en un build propio; sin selector, `npm run build` publica todo el registro.
@@ -68,7 +68,7 @@ christianluciani.github.io/
 ## Stack
 
 HTML · CSS · Canvas API · Vanilla JS · TypeScript (Vite) · Google Fonts.
-Sin frameworks ni dependencias de UI. **Un** bundle y **una** raíz de assets para **N** páginas: `build.ts` escribe `dist/<path>/index.html` por tema (hoy `/`, `/ingenieria/`, `/ingenieria-nocturno/`) y un `sitemap.xml` con todas las URLs.
+Sin frameworks ni dependencias de UI. **Un** bundle y **una** raíz de assets para **N** páginas: `build.ts` escribe `dist/<path>/index.html` por tema (hoy `/`, `/museo/`, `/ingenieria-nocturno/`) y un `sitemap.xml` con todas las URLs.
 
 ## Temas: cuatro dimensiones
 
@@ -141,9 +141,9 @@ deba ser citable por un motor de respuestas se promueve a `content/` en
 
 ## Despliegue
 
-Publicado en GitHub Pages con **una página por tema** dentro de un solo artefacto: `https://christianluciani.github.io/` (museo, raíz), `/ingenieria/` y `/ingenieria-nocturno/`. `vite.config.ts` usa `base: "/"`; GitHub Actions compila `dist/` y lo despliega en cada push a `main`. La canónica, `og:url` y `og:image` salen de la dirección declarada por cada tema (`narrative.site` + `path`), overrideable con `SITE_ORIGIN`/`SITE_BASE`.
+Publicado en GitHub Pages con **una página por tema** dentro de un solo artefacto: `https://christianluciani.github.io/` (ingeniería, raíz), `/museo/` y `/ingenieria-nocturno/`. `vite.config.ts` usa `base: "/"`; GitHub Actions compila `dist/` y lo despliega en cada push a `main`. La canónica, `og:url` y `og:image` salen de la dirección declarada por cada tema (`narrative.site` + `path`), overrideable con `SITE_ORIGIN`/`SITE_BASE`.
 
-## Salas — tema `museo` (default)
+## Salas — tema `museo`
 
 | Sala | Contenido | Ilusión óptica |
 |------|-----------|----------------|

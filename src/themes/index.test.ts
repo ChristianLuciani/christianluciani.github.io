@@ -17,7 +17,7 @@ import {
 
 describe("themes — registro", () => {
   it("el tema default existe y es la raíz del sitio", () => {
-    expect(DEFAULT_THEME).toBe("museo");
+    expect(DEFAULT_THEME).toBe("ingenieria");
     expect(Object.keys(THEMES)).toContain(DEFAULT_THEME);
   });
 

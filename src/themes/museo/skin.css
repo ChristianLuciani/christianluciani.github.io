@@ -1088,6 +1088,9 @@ a { color:inherit; }
   opacity:0; animation:fadeUp 1s 1s both;
 }
 #btn-download:hover { background:var(--teal-18); box-shadow:0 0 20px var(--teal-25); }
+/* Interruptor del template (CV_DOWNLOAD_VISIBLE en cover_html.ts): con el botón
+   apagado viaja el atributo `hidden` y esta regla le gana al display:flex de arriba. */
+#btn-download[hidden] { display:none; }
 
 /* ══════════════════════════════════════════════
    ESTILOS DE IMPRESIÓN — CV plano A4

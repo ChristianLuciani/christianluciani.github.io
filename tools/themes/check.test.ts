@@ -9,6 +9,7 @@ import { PROFILE } from "../../src/data/profile.generated.ts";
 import type { CvProfile } from "../../src/data/profile.types.ts";
 import { assembleHtml } from "../../src/templates/index.ts";
 import { PRINT_RULE_COLOR } from "../../src/templates/print-tokens.ts";
+import { DEFAULT_THEME } from "../../src/themes/index.ts";
 import { museo } from "../../src/themes/museo/narrative.ts";
 import { SKIN_SOURCE, emitSkinCss } from "../../src/themes/museo/skin.ts";
 import type { ContrastDebt, ContrastPair } from "../../src/themes/museo/contrast.ts";
@@ -42,7 +43,10 @@ import {
  * rojos que un tema nuevo va a recorrer.
  */
 
-const HTML = assembleHtml();
+// Render de `museo` EXPLÍCITO: los fixtures de acá construyen narrativas sobre
+// el manifest de museo (copy, salas, curación), así que el HTML de referencia
+// tiene que ser el de ese tema — no el del default del registro.
+const HTML = assembleHtml({ theme: museo });
 const EXPERIENCE = (PROFILE as unknown as CvProfile).experience;
 const UNIVERSO = factUniverse();
 
@@ -265,8 +269,8 @@ describe("themes/check — piel y contraste", () => {
 describe("themes/check — registro, metadata y golden", () => {
   it("dos temas con el mismo path no comparten artefacto", () => {
     const themes = [
-      themeInput(),
-      themeInput({ narrative: narrative({ id: "ingenieria", path: "" }) })
+      themeInput({ narrative: narrative({ id: "a", path: "mismo" }) }),
+      themeInput({ narrative: narrative({ id: "b", path: "mismo" }) })
     ];
     const report = checkThemes({ themes, requireGolden: false });
     expect(report.errors.join("\n")).toContain("path");
@@ -300,7 +304,7 @@ describe("themes/check — registro, metadata y golden", () => {
     const report = checkThemes({
       themes: [
         themeInput({
-          narrative: narrative({ id: "ingenieria", path: "ingenieria", skin: "inherit" }),
+          narrative: narrative({ id: "otro", path: "otro", skin: "inherit" }),
           skin: undefined
         })
       ],
@@ -316,7 +320,7 @@ describe("themes/check — registro, metadata y golden", () => {
     const report = checkThemes({
       themes: [
         themeInput({
-          narrative: narrative({ id: "ingenieria", path: "ingenieria" }),
+          narrative: narrative({ id: "otro", path: "otro" }),
           skin: undefined
         })
       ],
@@ -342,10 +346,14 @@ describe("themes/check — registro, metadata y golden", () => {
 
   it("el tema DEFAULT sin skin.css es un error: no hay piel que emitir (F4)", () => {
     const report = checkThemes({
-      themes: [themeInput({ skin: undefined })],
+      themes: [
+        themeInput({ narrative: narrative({ id: DEFAULT_THEME, path: "" }), skin: undefined })
+      ],
       requireGolden: false
     });
-    expect(report.themes[0]!.errors.join("\n")).toContain("no tiene src/themes/museo/skin.css");
+    expect(report.themes[0]!.errors.join("\n")).toContain(
+      `no tiene src/themes/${DEFAULT_THEME}/skin.css`
+    );
   });
 
   it("la piel propia de un tema no-default que NO llega al render es roja (F4/S4)", () => {
@@ -370,7 +378,7 @@ describe("themes/check — registro, metadata y golden", () => {
     const report = checkThemes({
       themes: [
         themeInput({
-          narrative: narrative({ id: "ingenieria", path: "ingenieria" }),
+          narrative: narrative({ id: "otro", path: "otro" }),
           skin: skin()
         })
       ],

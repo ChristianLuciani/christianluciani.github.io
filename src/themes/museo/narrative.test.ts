@@ -9,15 +9,15 @@ import { museo } from "./narrative.ts";
  * NARRATIVA DEL TEMA `museo` (SPEC §5.4 · ADR-001).
  *
  * El manifest es DATOS: salas (orden y metáfora), pack de copy, ilusiones y
- * metadata. Este test fija que el tema default DERIVA de las fuentes vigentes
+ * metadata. Este test fija que el tema DERIVA de las fuentes vigentes
  * (`SALAS` + pack) en vez de duplicarlas: si aparece una segunda copia que
  * pueda quedar stale, el test la delata.
  */
 
 describe("themes/museo — manifest", () => {
-  it("declara su id y publica en la raíz", () => {
+  it("declara su id y publica en /museo/ (ya no es el default)", () => {
     expect(museo.id).toBe("museo");
-    expect(museo.path).toBe("");
+    expect(museo.path).toBe("museo");
   });
 
   it("sus salas SON las de SALAS (mismo orden y data); la visibilidad la aplica la curación", () => {
@@ -64,7 +64,8 @@ describe("themes/museo — ilusiones", () => {
    * `perfil` pasara a `c-proyectos` (id vivo en otra sala), esto falla.
    */
   it("el canvas declarado es el que monta esa sala, y sólo esa sala", () => {
-    const html = assembleHtml();
+    // Render de SU tema: el default del registro ya no es museo.
+    const html = assembleHtml({ theme: museo });
     const sections = new Map(
       museo.rooms.map((room) => [room.id, sectionOf(html, room.id)] as const)
     );
@@ -80,7 +81,7 @@ describe("themes/museo — ilusiones", () => {
   });
 
   it("ninguna sala oculta o sin ilusión monta un canvas de otra sala", () => {
-    const html = assembleHtml();
+    const html = assembleHtml({ theme: museo });
     const declaradas = new Set(Object.keys(museo.illusions));
     for (const room of museo.rooms.filter((r) => !declaradas.has(r.id))) {
       const block = sectionOf(html, room.id);
@@ -102,11 +103,11 @@ describe("themes/museo — metadata", () => {
 
   it("declara su dirección de publicación (el deploy la overridea)", () => {
     expect(museo.site).toEqual({ origin: "https://christianluciani.github.io", base: "" });
-    expect(museo.path).toBe("");
+    expect(museo.path).toBe("museo");
   });
 
-  it("la metadata del manifest es la que hoy publica el head (paridad de fuente)", () => {
-    const html = assembleHtml();
+  it("la metadata del manifest es la que publica el head de su render (paridad de fuente)", () => {
+    const html = assembleHtml({ theme: museo });
     expect(html).toContain(`<title>${museo.meta.title}</title>`);
     expect(html).toContain(`content="${museo.meta.description}"`);
     expect(html).toContain(`content="https://christianluciani.github.io${museo.meta.ogImage}"`);
