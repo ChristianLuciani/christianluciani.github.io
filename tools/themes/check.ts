@@ -49,7 +49,7 @@ import type { Curation, FactCollection } from "../../src/content/curation/types.
 import { validateCuration } from "../../src/content/curation/validate.ts";
 import { PROFILE } from "../../src/data/profile.generated.ts";
 import type { CvProfile } from "../../src/data/profile.types.ts";
-import { assembleHtml } from "../../src/templates/index.ts";
+import { assembleHtml, copyKeyGatedOff } from "../../src/templates/index.ts";
 import { PRINT_RULE_COLOR } from "../../src/templates/print-tokens.ts";
 import {
   resolvePair,
@@ -257,6 +257,9 @@ export function copyErrors(narrative: NarrativeManifest, html?: string): string[
   const all = entries.map(([key, entry]) => ({ key, es: copyText(entry.es) }));
   for (const [key, entry] of entries) {
     if (entry.runtime) continue;
+    // Clave sin superficie por el gate del documento CV (no es clave muerta:
+    // su consumidor printCvHtml se conserva y se prueba directo).
+    if (copyKeyGatedOff(key)) continue;
     const es = copyText(entry.es);
     // Un ES vacío ya se reportó arriba; sin texto no hay superficie que buscar.
     if (!es) continue;
@@ -769,10 +772,11 @@ export function checkThemes(options: CheckOptions): ThemesReport {
   });
 
   // Un artefacto publica una página por path: dos temas en el mismo subpath se
-  // pisan en silencio y el sitemap lista una sola URL.
+  // pisan en silencio y el sitemap lista una sola URL. La clave es la dirección
+  // DERIVADA (la raíz la pone el default), no el path declarado del manifest.
   const byPath = new Map<string, string[]>();
   for (const theme of options.themes) {
-    const key = theme.narrative.path;
+    const key = resolveThemeAddress(theme.narrative, {}).path;
     byPath.set(key, [...(byPath.get(key) ?? []), theme.narrative.id]);
   }
   for (const [path, ids] of byPath) {

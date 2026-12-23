@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assembleHtml } from "../templates/index";
+import { assembleHtml, copyKeyGatedOff } from "../templates/index";
 import { COPY_ATTRS } from "../../tools/copy/lint";
 
 /**
@@ -73,9 +73,11 @@ describe("copy — el diccionario derivado declara sus categorías", () => {
     const profile = profileI18nPairs();
     const dict: Record<string, string> = { ...pack, ...extra, ...profile };
     const runtime = new Set(
-      Object.values(COPY)
-        .filter((entry) => entry.runtime)
-        .map((entry) => norm(entry.es))
+      Object.entries(COPY)
+        // runtime: lo monta el JS. copyKeyGatedOff: sin superficie por el gate
+        // del documento CV (su consumidor printCvHtml se prueba directo).
+        .filter(([key, entry]) => entry.runtime || copyKeyGatedOff(key))
+        .map(([, entry]) => norm(entry.es))
     );
     const profileKeys = new Set(Object.keys(profile));
 

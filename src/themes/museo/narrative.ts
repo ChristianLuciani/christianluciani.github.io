@@ -24,7 +24,8 @@ import { MUSEO_ILLUSIONS } from "./illusions.ts";
 
 export const museo: NarrativeManifest = {
   id: "museo",
-  // Ya no es el default: publica en /museo/ dentro del mismo artefacto.
+  // Subpath canónico cuando NO es el default; la raíz la deriva
+  // resolveThemeAddress() de DEFAULT_THEME (default.ts).
   path: "museo",
   // Dirección del tema (SPEC §8 FASE 5.5): `SITE_ORIGIN`/`SITE_BASE` la
   // overridean al construir, para migrar de dominio o de prefijo sin tocar el

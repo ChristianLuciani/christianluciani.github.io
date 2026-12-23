@@ -94,7 +94,7 @@ function publishTheme(
   if (published.missing.length > 0) {
     throw new Error(`build: icono sin archivo en assets/icons: ${published.missing.join(", ")}`);
   }
-  const file = resolve(outDir, pageFile(theme.path));
+  const file = resolve(outDir, pageFile(address.path));
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, published.html, "utf8");
   console.log(`✅ ${file} (${published.html.length} bytes) · tema: ${theme.id}`);

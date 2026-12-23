@@ -115,8 +115,9 @@ const GROUPS: readonly RoomGroup[] = [
 
 export const ingenieria: NarrativeManifest = {
   id: "ingenieria",
-  // Tema default: publica en la raíz del sitio (SPEC §8 FASE 5.5).
-  path: "",
+  // Subpath canónico cuando NO es el default; la raíz la deriva
+  // resolveThemeAddress() de DEFAULT_THEME (default.ts). Hoy ES el default.
+  path: "ingenieria",
   // Misma dirección de deploy que el default: hay UN bundle y UN root de
   // assets. `SITE_ORIGIN`/`SITE_BASE` la overridean al construir.
   site: { origin: DEFAULT_ORIGIN, base: "" },

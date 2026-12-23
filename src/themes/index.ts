@@ -18,6 +18,7 @@
 import { museo } from "./museo/narrative.ts";
 import { ingenieria } from "./ingenieria/narrative.ts";
 import { ingenieriaNocturno } from "./ingenieria-nocturno/narrative.ts";
+import { DEFAULT_THEME } from "./default.ts";
 import { resolveThemeAddress } from "./site.ts";
 import type { NarrativeManifest, RoomRef } from "./types.ts";
 
@@ -39,8 +40,13 @@ export const THEMES: Readonly<typeof registry> = Object.freeze(registry);
 /** Id de un tema registrado. */
 export type ThemeId = keyof typeof THEMES;
 
-/** Tema por defecto: publica en la raíz (`path: ""`). */
-export const DEFAULT_THEME: ThemeId = "ingenieria";
+/**
+ * Tema por defecto — la configuración vive en `./default.ts` (un archivo, una
+ * línea). La raíz del sitio la DERIVA `resolveThemeAddress()` de este id: el
+ * `path` declarado de cada manifest es su subpath canónico cuando NO es el
+ * default, así que cambiar el default no toca manifests ni tests.
+ */
+export { DEFAULT_THEME };
 
 /** Ids registrados, en el orden de declaración. */
 export function themeIds(): ThemeId[] {

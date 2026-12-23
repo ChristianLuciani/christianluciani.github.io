@@ -91,7 +91,12 @@ export interface RoomGroup {
 export interface NarrativeManifest {
   /** slug estable `[a-z0-9-]`, único en `THEMES` (= clave del registro). */
   readonly id: string;
-  /** subpath de publicación: `""` = raíz del sitio. */
+  /**
+   * Subpath canónico del tema cuando NO es el default (`"museo"`, `"ingenieria"`…).
+   * La raíz del sitio NO se declara acá: la deriva `resolveThemeAddress()`
+   * (site.ts) del `DEFAULT_THEME` (default.ts), así que cambiar el default es
+   * configuración de un archivo, no edición de manifests.
+   */
   readonly path: string;
   /**
    * Dirección de publicación del tema (SPEC §8 FASE 5.5): origen y prefijo de

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assembleHtml } from "./index";
+import { assembleHtml, copyKeyGatedOff } from "./index";
 import { allCopyHits, copyHitsOf, templateFiles } from "../../tools/copy/lint";
 
 /**
@@ -376,6 +376,8 @@ describe("copy — pack bilingüe y sin claves muertas", () => {
       // `runtime`: lo monta el JS o depende de estado; no está garantizado en el
       // HTML inicial (intro, canvas del grafo, feed vacío, niveles ausentes).
       if (entry.runtime) continue;
+      // Gate del documento CV: su consumidor (printCvHtml) se prueba directo.
+      if (copyKeyGatedOff(key)) continue;
       const es = norm(entry.es.replace(/<[^>]*>/g, " "));
       if (!text.includes(es) && !raw.includes(es)) dead.push(key);
     }

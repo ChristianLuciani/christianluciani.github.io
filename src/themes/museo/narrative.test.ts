@@ -15,8 +15,10 @@ import { museo } from "./narrative.ts";
  */
 
 describe("themes/museo — manifest", () => {
-  it("declara su id y publica en /museo/ (ya no es el default)", () => {
+  it("declara su id y su subpath canónico (la raíz la deriva el default)", () => {
     expect(museo.id).toBe("museo");
+    // El path DECLARADO es canónico y no cambia si el default cambia; la raíz
+    // derivada la cubre site.test.ts contra DEFAULT_THEME (sin pinear ids).
     expect(museo.path).toBe("museo");
   });
 

@@ -3,6 +3,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { museo } from "../../src/themes/museo/narrative.ts";
+import { DEFAULT_THEME } from "../../src/themes/default.ts";
+import { themeIds } from "../../src/themes/index.ts";
 import {
   DEFAULT_ORIGIN,
   pageUrl,
@@ -23,16 +25,20 @@ import { assetRefs, checkThemeAssets, resolveAssetUrl } from "./assets.ts";
  */
 
 const ROOT: SiteAddress = { origin: DEFAULT_ORIGIN, base: "", path: "" };
-const INGENIERIA: SiteAddress = { origin: DEFAULT_ORIGIN, base: "", path: "ingenieria" };
+/** Id del tema NO default de hoy: el fixture no pinea cuál es (flip-safe). */
+const OTHER_ID = themeIds().find((id) => id !== DEFAULT_THEME)!;
+const SUB_ADDR: SiteAddress = { origin: DEFAULT_ORIGIN, base: "", path: OTHER_ID };
 const PREFIXED: SiteAddress = {
   origin: DEFAULT_ORIGIN,
   base: "/repo",
-  path: "ingenieria"
+  path: OTHER_ID
 };
 
 const THEMES = [
-  { ...museo, path: "" },
-  { ...museo, id: "ingenieria", path: "ingenieria" }
+  // El default DERIVA la raíz: su `path` declarado no se usa para publicar.
+  { ...museo, id: DEFAULT_THEME, path: "ingenieria" },
+  // No default: publica en su subpath canónico declarado.
+  { ...museo, id: OTHER_ID, path: OTHER_ID }
 ];
 
 const dirs: string[] = [];
@@ -56,7 +62,8 @@ function writeArtifact(files: Record<string, string>): string {
 function page(address: SiteAddress): string {
   const asset = (path: string) => servedAssetPath(path, address);
   // El publicador inyecta la identidad del tema (F1 de #159): el runtime la lee.
-  const theme = address.path || "museo";
+  // La página raíz es la del default; la de subpath, la de su segmento.
+  const theme = address.path || DEFAULT_THEME;
   return `<!DOCTYPE html><html lang="es" data-theme="${theme}"><head>
 <link rel="canonical" href="${pageUrl(address)}">
 <link rel="icon" href="${asset("/assets/brand/favicon.svg")}">
@@ -77,7 +84,7 @@ function sitemap(addresses: SiteAddress[]): string {
 function artifact(
   options: { addresses?: SiteAddress[]; overrides?: Record<string, string> } = {}
 ): string {
-  const addresses = options.addresses ?? [ROOT, INGENIERIA];
+  const addresses = options.addresses ?? [ROOT, SUB_ADDR];
   const files: Record<string, string> = {
     "assets/brand/favicon.svg": "<svg/>",
     "assets/icons/gmail.svg": "<svg/>",
@@ -160,27 +167,27 @@ describe("themes/assets — gate del artefacto", () => {
     expect(report.errors).toEqual([]);
     expect(report.missing).toEqual([]);
     expect(report.ok).toBe(true);
-    expect(report.pages.map((check) => check.page)).toEqual(["index.html", "ingenieria/index.html"]);
+    expect(report.pages.map((check) => check.page)).toEqual(["index.html", `${OTHER_ID}/index.html`]);
   });
 
   it("cada página declara la identidad de SU tema (el runtime la lee)", () => {
     const dir = artifact({
       overrides: {
-        "ingenieria/index.html": page(INGENIERIA).replace(
-          'data-theme="ingenieria"',
-          'data-theme="museo"'
+        [`${OTHER_ID}/index.html`]: page(SUB_ADDR).replace(
+          `data-theme="${OTHER_ID}"`,
+          `data-theme="${DEFAULT_THEME}"`
         )
       }
     });
     const errors = checkThemeAssets({ distDir: dir, themes: THEMES }).errors.join("\n");
-    expect(errors).toContain('data-theme="museo"');
-    expect(errors).toContain('"ingenieria"');
+    expect(errors).toContain(`data-theme="${DEFAULT_THEME}"`);
+    expect(errors).toContain(`"${OTHER_ID}"`);
   });
 
   it("sin data-theme el runtime no puede resolver el tema: el gate lo falla", () => {
     const dir = artifact({
       overrides: {
-        "ingenieria/index.html": page(INGENIERIA).replace(' data-theme="ingenieria"', "")
+        [`${OTHER_ID}/index.html`]: page(SUB_ADDR).replace(` data-theme="${OTHER_ID}"`, "")
       }
     });
     const errors = checkThemeAssets({ distDir: dir, themes: THEMES }).errors.join("\n");
@@ -198,10 +205,10 @@ describe("themes/assets — gate del artefacto", () => {
 
   it("una página publicada que falta es un error estructural", () => {
     const dir = artifact();
-    rmSync(join(dir, "ingenieria/index.html"));
+    rmSync(join(dir, `${OTHER_ID}/index.html`));
     const report = checkThemeAssets({ distDir: dir, themes: THEMES });
     expect(report.ok).toBe(false);
-    expect(report.errors.join("\n")).toContain("ingenieria/index.html");
+    expect(report.errors.join("\n")).toContain(`${OTHER_ID}/index.html`);
   });
 
   it("el sitemap tiene que listar exactamente las páginas publicadas", () => {
@@ -209,10 +216,10 @@ describe("themes/assets — gate del artefacto", () => {
       distDir: artifact({ overrides: { "sitemap.xml": sitemap([ROOT]) } }),
       themes: THEMES
     });
-    expect(missing.errors.join("\n")).toContain("/ingenieria/");
+    expect(missing.errors.join("\n")).toContain(`/${OTHER_ID}/`);
 
     const extra = checkThemeAssets({
-      distDir: artifact({ overrides: { "sitemap.xml": sitemap([ROOT, INGENIERIA, { ...ROOT, path: "viejo" }]) } }),
+      distDir: artifact({ overrides: { "sitemap.xml": sitemap([ROOT, SUB_ADDR, { ...ROOT, path: "viejo" }]) } }),
       themes: THEMES
     });
     expect(extra.errors.join("\n")).toContain("/viejo/");
@@ -243,7 +250,10 @@ describe("themes/assets — recursos del runtime", () => {
   });
 
   it("con base, el bundle tiene que compilarla (BASE_URL del runtime)", () => {
-    const themes = [{ ...museo, path: "", site: { origin: DEFAULT_ORIGIN, base: "/repo" } }];
+    // Artefacto de UN tema: el default (deriva la raíz) con base /repo.
+    const themes = [
+      { ...museo, id: DEFAULT_THEME, path: "museo", site: { origin: DEFAULT_ORIGIN, base: "/repo" } }
+    ];
     const address: SiteAddress = { origin: DEFAULT_ORIGIN, base: "/repo", path: "" };
 
     const good = artifact({

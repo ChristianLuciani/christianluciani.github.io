@@ -20,7 +20,9 @@ runtime y el clock viven en este repo.
 | **Museo** | https://christianluciani.github.io/museo/ | `museo` — recorrido museográfico de 8 salas | `src/themes/museo/skin.css` |
 | **Ingeniería nocturna** | https://christianluciani.github.io/ingenieria-nocturno/ | la MISMA de ingeniería, por referencia (`variantOf`) | `src/themes/ingenieria-nocturno/skin.css` |
 
-El «switch» es la **URL**: no hay conmutador de tema en runtime en producción (ADR-001 §8). `SITE_THEME=<id>` aísla un tema en un build propio; sin selector, `npm run build` publica todo el registro.
+El «switch» es la **URL**: no hay conmutador de tema en runtime en producción (ADR-001 §8). `SITE_THEME=<id>` aísla un tema en un build propio; sin selector, `npm run build` publica todo el registro. El tema default se cambia en **`src/themes/default.ts`** (una línea) + `npm run golden:update && npm run build:html`: la raíz la deriva `resolveThemeAddress()` del default, y el `path` declarado de cada tema es su subpath canónico cuando no lo es.
+
+El documento CV imprimible (`#print-cv`/`#print-cv-en`) está **apagado**: no viaja en el HTML servido (`CV_DOCUMENT_ONLINE=false` en `src/templates/index.ts`; la regla de print de la piel va con `:has()` para que Ctrl+P imprima la página normal). El botón de descarga sigue en el DOM oculto (`CV_DOWNLOAD_VISIBLE=false` en `cover_html.ts`). Los hechos del CV siguen en las salas visibles, el JSON-LD y `public/agent/*.json`.
 
 ## Estructura
 
