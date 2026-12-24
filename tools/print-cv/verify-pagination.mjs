@@ -60,6 +60,12 @@
  * del artefacto con `lang="en"` — el mismo estado que deja el toggle, sin
  * ejecutar su JS.
  *
+ * ESTADO DEL DOCUMENTO (F2 de la review de #194): el gate no infiere si el CV
+ * está online grepeando #print-cv — lee <meta name="cv-document-online"> que
+ * publishPage inyecta en el artefacto desde CV_DOCUMENT_ONLINE. Meta false sin
+ * bloque → OK (no hay nada que medir); meta false CON bloque → drift (fuga);
+ * meta true sin bloque → drift (bug de render); sin meta → exit 2.
+ *
  * Uso: node tools/print-cv/verify-pagination.mjs [dist/index.html]
  * Exit: 0 OK · 1 drift · 2 no se pudo medir (sin Chrome, sin build o PDF raro).
  */
@@ -481,6 +487,23 @@ function measureVariant(source, variant, workDir, suffix, temps) {
   );
 }
 
+/* Estado del documento CV según el ARTEFACTO (F2 de la review de #194): el gate
+ * lee <meta name="cv-document-online"> que publishPage inyecta desde
+ * CV_DOCUMENT_ONLINE, no grepea el marcador #print-cv. Sin el meta no puede
+ * saber si la ausencia del bloque es a propósito o un bug de render:
+ * fail-closed (Unmeasurable → exit 2), nunca OK silencioso. */
+const CV_STATE_META = /<meta name="cv-document-online" content="(true|false)">/;
+
+function cvDocumentOnline(source) {
+  const match = source.match(CV_STATE_META);
+  if (!match) {
+    throw new Unmeasurable(
+      "el artefacto no declara <meta name=\"cv-document-online\">: reconstruí con `npm run build` (publishPage lo inyecta)"
+    );
+  }
+  return match[1] === "true";
+}
+
 function main() {
   const input = resolve(process.argv[2] ?? "dist/index.html");
   if (!existsSync(input)) {
@@ -495,13 +518,20 @@ function main() {
 
   try {
     const source = readFileSync(input, "utf8");
-    // El documento CV se compuerta con CV_DOCUMENT_ONLINE (src/templates/index.ts):
-    // apagado no hay #print-cv que medir y el gate no tiene nada que verificar.
-    if (!source.includes('id="print-cv"')) {
+    const online = cvDocumentOnline(source);
+    const hasPrintCv = source.includes('id="print-cv"');
+    if (!online && !hasPrintCv) {
       console.log(
-        "[cv-pagination] documento CV apagado (CV_DOCUMENT_ONLINE=false): no hay #print-cv que medir. OK."
+        "[cv-pagination] documento CV apagado (cv-document-online=false): no hay #print-cv que medir. OK."
       );
       process.exit(0);
+    }
+    if (online !== hasPrintCv) {
+      throw new GateError(
+        online
+          ? "cv-document-online=true pero el artefacto no contiene #print-cv: bug de render (el bloque desapareció)"
+          : "cv-document-online=false pero el artefacto contiene #print-cv: el documento CV se coló en el build"
+      );
     }
     const summaries = [];
 
