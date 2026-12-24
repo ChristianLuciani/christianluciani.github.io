@@ -23,13 +23,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, resolve } from "node:path";
 import { assembleHtml } from "./src/templates/index.ts";
 import { DEFAULT_THEME, THEMES, artifactBase, buildThemes } from "./src/themes/index.ts";
-import { resolveThemeAddress, type SiteAddress } from "./src/themes/site.ts";
+import { resolveThemeAddress, declaredRedirects, type SiteAddress } from "./src/themes/site.ts";
 import type { NarrativeManifest } from "./src/themes/types.ts";
 import {
   entryPath,
   injectEntry,
   pageFile,
   publishPage,
+  redirectHtml,
   sitemapXml
 } from "./src/artifact/pages.ts";
 // Ojo: el gate "cero red" (src/data/now.generated.test.ts) prohíbe que el
@@ -154,6 +155,15 @@ function main(): void {
 
   const icons = iconDataUris();
   themes.forEach((theme, index) => publishTheme(theme, addresses[index], entry, icons, outDir));
+
+  // Redirects de subpaths declarados que difieren del derivado (el default
+  // publica en la raíz): la URL vieja no queda en 404 (follow-up de #194).
+  for (const rule of declaredRedirects(themes, addresses)) {
+    const file = resolve(outDir, pageFile(rule.from));
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, redirectHtml(rule.to), "utf8");
+    console.log(`✅ ${file} · redirect → ${rule.to}`);
+  }
 
   const sitemap = resolve(outDir, "sitemap.xml");
   writeFileSync(sitemap, sitemapXml(addresses), "utf8");

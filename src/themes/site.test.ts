@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_ORIGIN,
+  declaredRedirects,
   normalizeDeployBase,
   normalizeOrigin,
   normalizeThemePath,
@@ -192,5 +193,37 @@ describe("site — registro y artefacto", () => {
   it("el prefijo del artefacto es único entre los temas publicados", () => {
     expect(artifactBase({})).toBe("");
     expect(artifactBase({ SITE_BASE: "/repo" })).toBe("/repo");
+  });
+});
+
+describe("site — redirects de subpaths declarados", () => {
+  it("el default deriva a la raíz: su subpath declarado redirige a la derivada", () => {
+    const themes = Object.values(THEMES);
+    const addresses = themes.map((theme) => resolveThemeAddress(theme, {}));
+    const rules = declaredRedirects(themes, addresses);
+    // Regla derivada, no declarada: se calcula del default vigente (default.ts),
+    // así el test no pinea el id y sobrevive a un flip de default.
+    const declaredDefault = normalizeThemePath(THEMES[DEFAULT_THEME].path);
+    if (declaredDefault === "") {
+      expect(rules).toEqual([]);
+    } else {
+      expect(rules).toEqual([{ from: declaredDefault, to: "/" }]);
+    }
+  });
+
+  it("un tema cuyo declarado coincide con el derivado no genera redirect", () => {
+    const theme = themeWith({ id: "otro", path: "otro" });
+    const address = resolveThemeAddress(theme, {});
+    expect(declaredRedirects([theme], [address])).toEqual([]);
+  });
+
+  it("el destino lleva el prefijo de deploy cuando lo hay", () => {
+    const theme = themeWith({ path: "viejo" });
+    const address = { origin: DEFAULT_ORIGIN, base: "/repo", path: "" };
+    expect(declaredRedirects([theme], [address])).toEqual([{ from: "viejo", to: "/repo/" }]);
+  });
+
+  it("exige un address por tema", () => {
+    expect(() => declaredRedirects([def], [])).toThrow(/un address por tema/);
   });
 });
