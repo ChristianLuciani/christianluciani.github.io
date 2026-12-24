@@ -16,6 +16,7 @@ import { heroHtml } from "./hero_html.ts";
 import { nowHtml } from "./now_html.ts";
 import { planoHtml } from "./plano_html.ts";
 import { printCvHtml } from "./print_cv_html.ts";
+import { CV_DOCUMENT_ONLINE } from "./cv-document.ts";
 import { roomsHtml } from "./sala_html.ts";
 import type { CvProfile } from "../data/profile.types.ts";
 import { PROFILE } from "../data/profile.generated.ts";
@@ -35,25 +36,8 @@ export interface AssembleOptions {
   theme?: string | NarrativeManifest;
 }
 
-/**
- * index.html completo (orden = orden histórico del monolito).
- *
- * `theme` se instala como narrativa activa SÓLO durante el ensamblado: copy,
- * salas, numeración y navegación salen de ahí. `withNarrative` restaura la
- * anterior incluso si un template lanza, así que el proceso no queda sucio.
- */
-/**
- * CV DOCUMENT ONLINE — interruptor del documento CV imprimible.
- *
- * En `false` los bloques `#print-cv` / `#print-cv-en` NO se emiten: el CV no
- * viaja en el HTML servido (ni en el source ni por Ctrl+P, que imprime la
- * página normal porque la regla de print de la piel va scopeada con `:has()`).
- * Ocultar el botón no alcanza: un bot lee el source. El renderizador
- * `printCvHtml` se conserva intacto para reactivar el documento con `true`.
- * El botón de descarga sigue en el DOM oculto (CV_DOWNLOAD_VISIBLE en
- * cover_html.ts); los hechos del CV siguen en las salas visibles del sitio.
- */
-export const CV_DOCUMENT_ONLINE = false;
+/** Interruptor del documento CV: la configuración vive en ./cv-document.ts. */
+export { CV_DOCUMENT_ONLINE };
 
 /**
  * true si la clave del pack quedó sin superficie en el render por el gate del
@@ -65,6 +49,13 @@ export function copyKeyGatedOff(key: string): boolean {
   return !CV_DOCUMENT_ONLINE && key.startsWith("print.");
 }
 
+/**
+ * index.html completo (orden = orden histórico del monolito).
+ *
+ * `theme` se instala como narrativa activa SÓLO durante el ensamblado: copy,
+ * salas, numeración y navegación salen de ahí. `withNarrative` restaura la
+ * anterior incluso si un template lanza, así que el proceso no queda sucio.
+ */
 export function assembleHtml({ theme = DEFAULT_THEME }: AssembleOptions = {}): string {
   const narrative = typeof theme === "string" ? resolveTheme(theme) : theme;
   return withNarrative(narrative, () =>

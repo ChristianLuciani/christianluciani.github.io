@@ -39,15 +39,23 @@ function runCli(args, { cwd, env = {} } = {}) {
   });
 }
 
-/** Un `dist/index.html` mínimo que pasa `removeFooterDiv` (exactamente un footer). */
-function writeArtifact(dir) {
+/**
+ * Un `dist/index.html` mínimo: declara el meta `cv-document-online` (como lo
+ * inyecta publishPage) y, si `block`, el bloque de print con exactamente un
+ * footer (pasa `removeFooterDiv`). `blockLang: "en"` emite sólo el bloque EN
+ * (fuga sólo-EN, F4 de la review de #195). `online: null` omite el meta.
+ */
+function writeArtifact(dir, { online = true, block = true, blockLang = "es" } = {}) {
   mkdirSync(dir, { recursive: true });
   const html = join(dir, "index.html");
-  writeFileSync(
-    html,
-    '<html><body><div id="print-cv"><p>x</p><div class="p-footer">generado @ abc</div></div></body></html>',
-    "utf8",
-  );
+  const meta =
+    online === null ? "" : `<meta name="cv-document-online" content="${online}">`;
+  const printCv = block
+    ? blockLang === "en"
+      ? '<div id="print-cv-en" lang="en"><p>x</p><div class="p-footer">generated @ abc</div></div>'
+      : '<div id="print-cv"><p>x</p><div class="p-footer">generado @ abc</div></div>'
+    : "";
+  writeFileSync(html, `<html><head>${meta}</head><body>${printCv}</body></html>`, "utf8");
   return html;
 }
 
@@ -101,5 +109,42 @@ describe("verify-pagination CLI — nunca exit 0 sin medir (F1 de la 3.ª ronda)
     });
     expect(result.status).toBe(2);
     expect(result.stderr).toMatch(/CHROME_PATH/);
+  });
+
+  /* Matriz de estado del documento (F2 de la review de #194): el gate lee el
+   * meta del artefacto, no el marcador. Estos casos deciden ANTES de Chrome. */
+  it("apagado (meta false) y sin #print-cv → exit 0 con OK explícito", () => {
+    const html = writeArtifact(tempDir("cv-cli-dist-"), { online: false, block: false });
+    const result = runCli([SCRIPT, html], { cwd: dirname(html) });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/documento CV apagado/);
+  });
+
+  it("apagado pero con #print-cv colado → exit 1 (fuga: no se mide ni pasa)", () => {
+    const html = writeArtifact(tempDir("cv-cli-dist-"), { online: false, block: true });
+    const result = runCli([SCRIPT, html], { cwd: dirname(html) });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/se coló/);
+  });
+
+  it("fuga sólo-EN (meta false + #print-cv-en sin ES) → exit 1 (F4 review #195)", () => {
+    const html = writeArtifact(tempDir("cv-cli-dist-"), { online: false, block: true, blockLang: "en" });
+    const result = runCli([SCRIPT, html], { cwd: dirname(html) });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/se coló/);
+  });
+
+  it("online (meta true) pero sin #print-cv → exit 1 (bug de render)", () => {
+    const html = writeArtifact(tempDir("cv-cli-dist-"), { online: true, block: false });
+    const result = runCli([SCRIPT, html], { cwd: dirname(html) });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/bug de render/);
+  });
+
+  it("sin el meta cv-document-online → exit 2 (fail-closed, nunca OK silencioso)", () => {
+    const html = writeArtifact(tempDir("cv-cli-dist-"), { online: null, block: false });
+    const result = runCli([SCRIPT, html], { cwd: dirname(html) });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toMatch(/no declara/);
   });
 });

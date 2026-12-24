@@ -34,13 +34,21 @@ describe("themes — registro", () => {
       expect(narrative.meta.title.trim(), `meta.title de ${key}`).not.toBe("");
       expect(narrative.meta.description.trim(), `meta.description de ${key}`).not.toBe("");
       expect(narrative.meta.ogImage.trim(), `meta.ogImage de ${key}`).not.toBe("");
-      // Dirección del tema: origen/base declarados; el path es el declarado
-      // salvo para el default, cuya raíz DERIVA resolveThemeAddress().
-      expect(resolveThemeAddress(narrative, {}), `site de ${key}`).toEqual({
-        origin: normalizeOrigin(narrative.site.origin, `site.origin de ${key}`),
-        base: normalizeDeployBase(narrative.site.base, `site.base de ${key}`),
-        path: narrative.id === DEFAULT_THEME ? "" : normalizeThemePath(narrative.path)
-      });
+      // Dirección del tema: origen/base declarados se normalizan acá. El path
+      // DERIVADO no re-implementa el predicado de resolveThemeAddress (F3 de la
+      // review de #194): basta la propiedad «raíz o subpath declarado»; la
+      // unicidad de paths y el único-en-raíz los pinea site.test.ts.
+      const address = resolveThemeAddress(narrative, {});
+      expect(address.origin, `origin de ${key}`).toBe(
+        normalizeOrigin(narrative.site.origin, `site.origin de ${key}`)
+      );
+      expect(address.base, `base de ${key}`).toBe(
+        normalizeDeployBase(narrative.site.base, `site.base de ${key}`)
+      );
+      expect(
+        address.path === "" || address.path === normalizeThemePath(narrative.path),
+        `path de ${key}`
+      ).toBe(true);
     }
   });
 

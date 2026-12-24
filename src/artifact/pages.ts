@@ -10,6 +10,7 @@
  * Todo lo de este módulo es determinista y sin I/O, para probarlo sin Vite.
  */
 import { DEFAULT_ORIGIN, pageUrl, servedAssetPath, type SiteAddress } from "../themes/site.ts";
+import { CV_DOCUMENT_ONLINE } from "../templates/cv-document.ts";
 
 /** Tag del entry en el HTML fuente (contrato de `assembleHtml`). */
 export const SOURCE_ENTRY = `<script type="module" crossorigin src="/src/main.ts"></script>`;
@@ -69,6 +70,31 @@ export function sitemapXml(addresses: readonly SiteAddress[]): string {
     .map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>\n`)
     .join("");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}</urlset>\n`;
+}
+
+/**
+ * Página de redirect para un subpath DECLARADO que ya no publica (el default
+ * deriva a la raíz): GitHub Pages es estático, no hay redirects de servidor,
+ * así que el artefacto emite un HTML mínimo con meta refresh inmediato,
+ * canonical al destino y `noindex` (no es contenido; no va al sitemap).
+ * `to` es raíz-absoluta (`/` o `<base>/`): resuelve en cualquier host, incluido
+ * el preview local.
+ */
+export function redirectHtml(to: string): string {
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=${to}">
+<link rel="canonical" href="${to}">
+<meta name="robots" content="noindex">
+<title>Redirigiendo…</title>
+</head>
+<body>
+<p>Esta página se movió a <a href="${to}">${to}</a>.</p>
+</body>
+</html>
+`;
 }
 
 /**
@@ -168,6 +194,21 @@ export function publishPage(
     throw new Error(
       "build: no se pudo insertar canonical; el head renderizado ya no tiene `og:url` en la forma esperada"
     );
+  }
+
+  // Estado del documento CV en el artefacto (F2 de la review de #194): el gate
+  // de paginación lee ESTE meta en vez de grepear el marcador #print-cv, así
+  // distingue «apagado a propósito» de «desapareció por un bug de render» y
+  // detecta la fuga inversa (apagado pero el bloque colado en el HTML). Es del
+  // artefacto, como data-theme: el render fuente y su golden no lo llevan.
+  if (!output.includes('name="cv-document-online"')) {
+    output = output.replace(
+      /(<link rel="canonical" href="[^"]*">)/,
+      `$1\n<meta name="cv-document-online" content="${CV_DOCUMENT_ONLINE}">`
+    );
+    if (!output.includes('name="cv-document-online"')) {
+      throw new Error("build: no se pudo insertar el meta cv-document-online junto al canonical");
+    }
   }
 
   // OG/Twitter image: origen + prefijo del tema (o la CDN tal cual).

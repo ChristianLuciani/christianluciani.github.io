@@ -114,6 +114,44 @@ export function pageUrl(address: SiteAddress): string {
   return `${address.origin}${address.base}${address.path ? `/${address.path}` : ""}/`;
 }
 
+/** Redirect que el artefacto debe emitir para una URL vieja. */
+export interface DeclaredRedirect {
+  /** Subpath declarado (canónico) que ya no publica, p.ej. "ingenieria". */
+  readonly from: string;
+  /** Ruta raíz-absoluta destino, p.ej. "/" o "/repo/". */
+  readonly to: string;
+}
+
+/** Par tema↔address: el pareo lo construye el caller, no esta función. */
+export interface ThemeAddressPair {
+  readonly theme: NarrativeManifest;
+  readonly address: SiteAddress;
+}
+
+/**
+ * Redirects de subpaths DECLARADOS que difieren del DERIVADO: el default
+ * publica en la raíz, así que su subpath canónico (el del manifest) queda sin
+ * página y la URL vieja daría 404. GitHub Pages es estático (no hay redirects
+ * de servidor), así que el build emite una página HTML de redirect
+ * (pages.ts§redirectHtml) por cada regla. Cambiar el default en default.ts
+ * mueve el redirect solo: la regla se deriva, no se declara.
+ *
+ * Recibe PAREJAS tema↔address (no dos arrays posicionales): no hay
+ * precondición de alineación que cumplir (F3 de la review de #195). El destino
+ * se deriva de `pageUrl` menos el origen: una sola superficie compone
+ * `<base><path>/` (F2 de la review de #195).
+ */
+export function declaredRedirects(pairs: readonly ThemeAddressPair[]): DeclaredRedirect[] {
+  const rules: DeclaredRedirect[] = [];
+  for (const { theme, address } of pairs) {
+    const declared = normalizeThemePath(theme.path);
+    if (declared && declared !== address.path) {
+      rules.push({ from: declared, to: pageUrl(address).slice(address.origin.length) });
+    }
+  }
+  return rules;
+}
+
 /** Ruta con la que el artefacto SIRVE un asset: `<base>/<ruta-raíz>`. */
 export function servedAssetPath(servedPath: string, address: SiteAddress): string {
   return `${address.base}/${servedPath.replace(/^\/+/, "")}`;
