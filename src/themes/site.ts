@@ -122,6 +122,12 @@ export interface DeclaredRedirect {
   readonly to: string;
 }
 
+/** Par tema↔address: el pareo lo construye el caller, no esta función. */
+export interface ThemeAddressPair {
+  readonly theme: NarrativeManifest;
+  readonly address: SiteAddress;
+}
+
 /**
  * Redirects de subpaths DECLARADOS que difieren del DERIVADO: el default
  * publica en la raíz, así que su subpath canónico (el del manifest) queda sin
@@ -129,25 +135,20 @@ export interface DeclaredRedirect {
  * de servidor), así que el build emite una página HTML de redirect
  * (pages.ts§redirectHtml) por cada regla. Cambiar el default en default.ts
  * mueve el redirect solo: la regla se deriva, no se declara.
+ *
+ * Recibe PAREJAS tema↔address (no dos arrays posicionales): no hay
+ * precondición de alineación que cumplir (F3 de la review de #195). El destino
+ * se deriva de `pageUrl` menos el origen: una sola superficie compone
+ * `<base><path>/` (F2 de la review de #195).
  */
-export function declaredRedirects(
-  themes: readonly NarrativeManifest[],
-  addresses: readonly SiteAddress[]
-): DeclaredRedirect[] {
-  if (themes.length !== addresses.length) {
-    throw new Error("themes: declaredRedirects exige un address por tema");
-  }
+export function declaredRedirects(pairs: readonly ThemeAddressPair[]): DeclaredRedirect[] {
   const rules: DeclaredRedirect[] = [];
-  themes.forEach((theme, index) => {
+  for (const { theme, address } of pairs) {
     const declared = normalizeThemePath(theme.path);
-    const address = addresses[index];
     if (declared && declared !== address.path) {
-      rules.push({
-        from: declared,
-        to: `${address.base}${address.path ? `/${address.path}` : ""}/`
-      });
+      rules.push({ from: declared, to: pageUrl(address).slice(address.origin.length) });
     }
-  });
+  }
   return rules;
 }
 

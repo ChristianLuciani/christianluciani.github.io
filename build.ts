@@ -158,7 +158,9 @@ function main(): void {
 
   // Redirects de subpaths declarados que difieren del derivado (el default
   // publica en la raíz): la URL vieja no queda en 404 (follow-up de #194).
-  for (const rule of declaredRedirects(themes, addresses)) {
+  // El pareo tema↔address se construye acá; declaredRedirects recibe pares.
+  const pairs = themes.map((theme, index) => ({ theme, address: addresses[index] }));
+  for (const rule of declaredRedirects(pairs)) {
     const file = resolve(outDir, pageFile(rule.from));
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, redirectHtml(rule.to), "utf8");

@@ -41,16 +41,19 @@ function runCli(args, { cwd, env = {} } = {}) {
 
 /**
  * Un `dist/index.html` mínimo: declara el meta `cv-document-online` (como lo
- * inyecta publishPage) y, si `block`, el bloque #print-cv con exactamente un
- * footer (pasa `removeFooterDiv`). `online: null` omite el meta (fail-closed).
+ * inyecta publishPage) y, si `block`, el bloque de print con exactamente un
+ * footer (pasa `removeFooterDiv`). `blockLang: "en"` emite sólo el bloque EN
+ * (fuga sólo-EN, F4 de la review de #195). `online: null` omite el meta.
  */
-function writeArtifact(dir, { online = true, block = true } = {}) {
+function writeArtifact(dir, { online = true, block = true, blockLang = "es" } = {}) {
   mkdirSync(dir, { recursive: true });
   const html = join(dir, "index.html");
   const meta =
     online === null ? "" : `<meta name="cv-document-online" content="${online}">`;
   const printCv = block
-    ? '<div id="print-cv"><p>x</p><div class="p-footer">generado @ abc</div></div>'
+    ? blockLang === "en"
+      ? '<div id="print-cv-en" lang="en"><p>x</p><div class="p-footer">generated @ abc</div></div>'
+      : '<div id="print-cv"><p>x</p><div class="p-footer">generado @ abc</div></div>'
     : "";
   writeFileSync(html, `<html><head>${meta}</head><body>${printCv}</body></html>`, "utf8");
   return html;
@@ -119,6 +122,13 @@ describe("verify-pagination CLI — nunca exit 0 sin medir (F1 de la 3.ª ronda)
 
   it("apagado pero con #print-cv colado → exit 1 (fuga: no se mide ni pasa)", () => {
     const html = writeArtifact(tempDir("cv-cli-dist-"), { online: false, block: true });
+    const result = runCli([SCRIPT, html], { cwd: dirname(html) });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/se coló/);
+  });
+
+  it("fuga sólo-EN (meta false + #print-cv-en sin ES) → exit 1 (F4 review #195)", () => {
+    const html = writeArtifact(tempDir("cv-cli-dist-"), { online: false, block: true, blockLang: "en" });
     const result = runCli([SCRIPT, html], { cwd: dirname(html) });
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(/se coló/);

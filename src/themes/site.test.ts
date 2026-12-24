@@ -165,7 +165,10 @@ describe("site — composición de URLs", () => {
  * #134.
  */
 describe("site — registro y artefacto", () => {
-  const RESERVED = new Set(["assets", "audio", "laboratorio", "src", "dist"]);
+  // Superficie de escritura del build además de las páginas de tema: clients/**
+  // (publishClientPages) y agent/** (public/ copiado por vite). Un tema que
+  // declare alguno de estos paths sería pisado en silencio (F6 review #195).
+  const RESERVED = new Set(["assets", "audio", "laboratorio", "src", "dist", "clients", "agent"]);
 
   it("ningún tema publicado usa una ruta reservada", () => {
     for (const [id, narrative] of Object.entries(THEMES)) {
@@ -198,9 +201,11 @@ describe("site — registro y artefacto", () => {
 
 describe("site — redirects de subpaths declarados", () => {
   it("el default deriva a la raíz: su subpath declarado redirige a la derivada", () => {
-    const themes = Object.values(THEMES);
-    const addresses = themes.map((theme) => resolveThemeAddress(theme, {}));
-    const rules = declaredRedirects(themes, addresses);
+    const pairs = Object.values(THEMES).map((theme) => ({
+      theme,
+      address: resolveThemeAddress(theme, {})
+    }));
+    const rules = declaredRedirects(pairs);
     // Regla derivada, no declarada: se calcula del default vigente (default.ts),
     // así el test no pinea el id y sobrevive a un flip de default.
     const declaredDefault = normalizeThemePath(THEMES[DEFAULT_THEME].path);
@@ -214,16 +219,24 @@ describe("site — redirects de subpaths declarados", () => {
   it("un tema cuyo declarado coincide con el derivado no genera redirect", () => {
     const theme = themeWith({ id: "otro", path: "otro" });
     const address = resolveThemeAddress(theme, {});
-    expect(declaredRedirects([theme], [address])).toEqual([]);
+    expect(declaredRedirects([{ theme, address }])).toEqual([]);
   });
 
   it("el destino lleva el prefijo de deploy cuando lo hay", () => {
     const theme = themeWith({ path: "viejo" });
     const address = { origin: DEFAULT_ORIGIN, base: "/repo", path: "" };
-    expect(declaredRedirects([theme], [address])).toEqual([{ from: "viejo", to: "/repo/" }]);
+    expect(declaredRedirects([{ theme, address }])).toEqual([{ from: "viejo", to: "/repo/" }]);
   });
 
-  it("exige un address por tema", () => {
-    expect(() => declaredRedirects([def], [])).toThrow(/un address por tema/);
+  it("cada par se resuelve independiente: no hay pareo posicional que alinear (F3 review #195)", () => {
+    const a = themeWith({ id: "a", path: "a" });
+    const b = themeWith({ id: "b", path: "b" });
+    const rules = declaredRedirects([
+      { theme: a, address: { origin: DEFAULT_ORIGIN, base: "", path: "a" } },
+      { theme: b, address: { origin: DEFAULT_ORIGIN, base: "", path: "" } }
+    ]);
+    // a declara y deriva "a" → sin redirect; b declara "b" pero su address
+    // deriva a raíz → redirect. El pareo lo construye el caller (pares).
+    expect(rules).toEqual([{ from: "b", to: "/" }]);
   });
 });

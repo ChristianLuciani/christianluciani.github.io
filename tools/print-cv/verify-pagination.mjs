@@ -519,34 +519,41 @@ function main() {
   try {
     const source = readFileSync(input, "utf8");
     const online = cvDocumentOnline(source);
-    const hasPrintCv = source.includes('id="print-cv"');
+    // F4 de la review de #195: «bloque presente» cubre AMBAS variantes — el
+    // marcador EN (`id="print-cv-en"`) NO contiene el ES con su comilla de
+    // cierre, así que una fuga sólo-EN era invisible al gate.
+    const hasPrintCv =
+      source.includes('id="print-cv"') || source.includes('id="print-cv-en"');
     if (!online && !hasPrintCv) {
+      // Sin process.exit dentro del try (F5 de la review de #195): la
+      // convención del pie del archivo es setear el código y salir natural,
+      // con el finally corriendo. Acá temps está vacío y exitCode queda 0.
       console.log(
         "[cv-pagination] documento CV apagado (cv-document-online=false): no hay #print-cv que medir. OK."
       );
-      process.exit(0);
-    }
-    if (online !== hasPrintCv) {
-      throw new GateError(
-        online
-          ? "cv-document-online=true pero el artefacto no contiene #print-cv: bug de render (el bloque desapareció)"
-          : "cv-document-online=false pero el artefacto contiene #print-cv: el documento CV se coló en el build"
-      );
-    }
-    const summaries = [];
-
-    for (const variant of VARIANTS) {
-      try {
-        summaries.push(measureVariant(source, variant, workDir, suffix, temps));
-      } catch (err) {
-        /* Una falla de medición SIEMPRE dice de qué variante: el EN tiene otro
-         * flujo de líneas y es la que rompió los cortes al medirse (#160). */
-        if (err instanceof GateError) throw new GateError(`[${variant.lang}] ${err.message}`);
-        throw err;
+    } else {
+      if (online !== hasPrintCv) {
+        throw new GateError(
+          online
+            ? "cv-document-online=true pero el artefacto no contiene #print-cv: bug de render (el bloque desapareció)"
+            : "cv-document-online=false pero el artefacto contiene #print-cv: el documento CV se coló en el build"
+        );
       }
-    }
+      const summaries = [];
 
-    console.log(`✅ print-CV · ${summaries.join(" · ")}`);
+      for (const variant of VARIANTS) {
+        try {
+          summaries.push(measureVariant(source, variant, workDir, suffix, temps));
+        } catch (err) {
+          /* Una falla de medición SIEMPRE dice de qué variante: el EN tiene otro
+           * flujo de líneas y es la que rompió los cortes al medirse (#160). */
+          if (err instanceof GateError) throw new GateError(`[${variant.lang}] ${err.message}`);
+          throw err;
+        }
+      }
+
+      console.log(`✅ print-CV · ${summaries.join(" · ")}`);
+    }
   } catch (err) {
     if (err instanceof GateError) {
       console.error(`[cv-pagination] FAIL: ${err.message}`);
