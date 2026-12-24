@@ -10,7 +10,7 @@
   "tools": [
     {
       "name": "get_profile",
-      "description": "Public profile: identity, positioning, experience, skills, links, provenance.",
+      "description": "Public profile: identity, positioning, current role, skills, links, provenance. CV facts (experience/education/credentials) are not exposed.",
       "inputSchema": {
         "type": "object",
         "properties": {},

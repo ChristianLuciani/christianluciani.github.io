@@ -226,3 +226,34 @@ describe("matcher determinista sobre la JD de Blacksmith", () => {
     }
   });
 });
+
+describe("matcher — currentRole servido como string (profile.json sin experience)", () => {
+  it("da evidencia desde currentRole cuando matchea el vocabulario del perfil", () => {
+    const profile = {
+      currentRole: "Strategic Systems Consultant",
+      experience: [],
+      projects: [],
+      skills: [{ name: "Estrategia", keywords: ["strategic"] }],
+      languages: [],
+      artifacts: []
+    } as unknown as CvProfile & { currentRole?: string };
+    const result = matchJd("strategic consulting", profile);
+    const req = result.requirements[0];
+    expect(req.status).toBe("evidence");
+    expect(req.evidence.some((e) => e.claim.includes("Strategic Systems Consultant"))).toBe(true);
+    // source verbatim: el string servido en profile.json.
+    expect(req.evidence.some((e) => e.source === "Strategic Systems Consultant")).toBe(true);
+  });
+
+  it("sin currentRole ni experience no inventa evidencia (gap declarado)", () => {
+    const profile = {
+      experience: [],
+      projects: [],
+      skills: [],
+      languages: [],
+      artifacts: []
+    } as unknown as CvProfile;
+    const result = matchJd("strategic consulting", profile);
+    expect(result.requirements.every((r) => r.status === "gap")).toBe(true);
+  });
+});
