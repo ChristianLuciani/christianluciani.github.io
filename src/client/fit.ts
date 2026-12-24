@@ -3,14 +3,14 @@
  * el perfil público servido en /agent/profile.json y muestra evidencia con
  * links o gaps declarados. Sin LLM, sin score opaco.
  */
-import { matchJd, type FitResult } from "../fit/matcher.ts";
+import { matchJd, type FitProfile, type FitResult } from "../fit/matcher.ts";
 import { publicUrl } from "../agent/urls.ts";
 import type { CvProfile } from "../data/profile.types.ts";
 import { LAB_I18N, type LabLocale } from "./i18n.ts";
 import type { LabConfig } from "./lab.ts";
 
 interface ProfilePayload {
-  experience?: CvProfile["experience"];
+  currentRole?: string;
   projects?: CvProfile["projects"];
   skills?: CvProfile["skills"];
   languages?: CvProfile["languages"];
@@ -69,13 +69,17 @@ export function mountFit(root: Element, config: LabConfig, getLocale: () => LabL
         const response = await fetch(publicUrl("/agent/profile.json"));
         if (!response.ok) throw new Error(`profile.json → ${response.status}`);
         const payload = (await response.json()) as ProfilePayload;
+        // profile.json ya no expone experience (hechos del CV fuera del
+        // endpoint): el matcher recibe el rol vigente como string y experience
+        // vacío (nunca undefined: el corpus itera el array).
         const profile = {
-          experience: payload.experience ?? [],
+          currentRole: payload.currentRole ?? "",
+          experience: [],
           projects: payload.projects ?? [],
           skills: payload.skills ?? [],
           languages: payload.languages ?? [],
           artifacts: payload.artifacts ?? []
-        } as unknown as CvProfile;
+        } as unknown as FitProfile;
         renderFitResult(matchJd(input.value, profile), getLocale(), output, summary);
       } catch {
         summary.hidden = false;

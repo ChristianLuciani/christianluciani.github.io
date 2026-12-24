@@ -11,7 +11,10 @@
  * contratos de `public/agent/`:
  *
  *   · manifest.json       — 4 tools con JSON Schema + endpoint estático
- *   · profile.json        — identidad, posicionamiento, experiencia, skills…
+ *   · profile.json        — identidad, posicionamiento, rol vigente, skills…
+ *                           (SIN experience/education/credentials: los hechos
+ *                           del CV no viajan en endpoints legibles por máquinas;
+ *                           follow-up de #194 con el documento CV offline)
  *   · projects.json       — registry de proyectos
  *   · publications.json   — registry de publicaciones
  *   · chat-context.json   — contexto del chat (secciones con id + sources)
@@ -22,6 +25,7 @@
  */
 import type { CvProfile } from "../data/profile.types.ts";
 import type { EntityJsonLd } from "./entity.ts";
+import { currentRoleEn } from "./verify.ts";
 
 export const AGENT_DIR = "public/agent";
 
@@ -65,7 +69,8 @@ export function agentManifest(prov: AgentProvenance): AgentManifest {
     tools: [
       {
         name: "get_profile",
-        description: "Public profile: identity, positioning, experience, skills, links, provenance.",
+        description:
+          "Public profile: identity, positioning, current role, skills, links, provenance. CV facts (experience/education/credentials) are not exposed.",
         inputSchema: { type: "object", properties: {}, additionalProperties: false },
         endpoint: TOOL_ENDPOINTS.get_profile
       },
@@ -114,13 +119,16 @@ export function profileJson(profile: CvProfile): Record<string, unknown> {
     location: profile.identity.location,
     positioning: profile.positioning,
     links: profile.identity.links,
-    experience: profile.experience,
-    education: profile.education,
+    // Hechos del CV (experience/education/credentials) FUERA de la proyección:
+    // con el documento CV offline (CV_DOCUMENT_ONLINE=false) un bot no debe
+    // poder reconstruir el CV desde un endpoint estático. Queda sólo el rol
+    // vigente como string (ya visible en el hero), que alimentan el fact
+    // lastRole de Verify y la evidencia del lab Fit.
+    currentRole: currentRoleEn(profile),
     projects: profile.projects,
     publications: profile.publications,
     skills: profile.skills,
     languages: profile.languages,
-    credentials: profile.credentials,
     artifacts: profile.artifacts,
     keywords: profile.keywords,
     source: profile.source
@@ -176,34 +184,18 @@ const LANGUAGE_NAMES: Record<string, string> = { es: "Spanish", en: "English", f
 
 /**
  * chat-context.json — contexto del chat grounded (≤ 6k tokens aprox). Solo
- * perfil público; cada sección declara sus sources para citar. Cubre TODO lo
- * público que el issue §2.5 nombra: identidad, posicionamiento, experiencia,
- * educación, proyectos, skills, idiomas, credenciales, artifacts, publicaciones,
- * FAQ y links.
+ * perfil público; cada sección declara sus sources para citar. Cubre identidad
+ * (con el rol vigente como string), proyectos, skills, idiomas, artifacts,
+ * publicaciones, FAQ y links. Los hechos del CV (experiencia, educación,
+ * credenciales) NO se proyectan: con el documento CV offline el endpoint no
+ * debe permitir reconstruir el CV (follow-up de #194).
  */
 export function chatContext(profile: CvProfile, prov: AgentProvenance, entity: EntityJsonLd): ChatContext {
   const sections: ChatContextSection[] = [
     {
       id: "identity",
-      text: `${profile.identity.name} — ${lang(profile.positioning.statement)} Location: ${profile.identity.location ?? "n/a"}.`,
+      text: `${profile.identity.name} — ${lang(profile.positioning.statement)} Location: ${profile.identity.location ?? "n/a"}. Current role: ${currentRoleEn(profile)}.`,
       sources: profile.identity.links.map((l) => l.url)
-    },
-    {
-      id: "experience",
-      text: profile.experience
-        .map((e) => {
-          const highlights = (e.highlights?.en ?? []).map((h) => `  - ${h}`).join("\n");
-          return `${lang(e.role)} — ${e.org} (${e.start} → ${e.end})${highlights ? `\n${highlights}` : ""}`;
-        })
-        .join("\n\n"),
-      sources: []
-    },
-    {
-      id: "education",
-      text: profile.education
-        .map((e) => `${lang(e.degree)} — ${e.institution} (${e.start}${e.end ? ` → ${e.end}` : ""})${e.field ? ` · ${lang(e.field)}` : ""}${e.note ? ` — ${lang(e.note)}` : ""}`)
-        .join("\n"),
-      sources: []
     },
     {
       id: "projects",
@@ -226,13 +218,6 @@ export function chatContext(profile: CvProfile, prov: AgentProvenance, entity: E
       id: "languages",
       text: `Languages: ${profile.languages.map((l) => `${LANGUAGE_NAMES[l.code] ?? l.code} (${l.level})`).join(", ")}.`,
       sources: []
-    },
-    {
-      id: "credentials",
-      text: profile.credentials
-        .map((c) => `${c.title} — ${c.issuer}${c.issued ? ` (${c.issued})` : ""}${c.verifyUrl ? ` · ${c.verifyUrl}` : ""}`)
-        .join("\n"),
-      sources: profile.credentials.map((c) => c.verifyUrl).filter((u): u is string => Boolean(u))
     },
     {
       id: "artifacts",
