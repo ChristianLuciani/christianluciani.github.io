@@ -135,6 +135,10 @@ jobs:
             test -f "dist/agent/$file" || { echo "falta dist/agent/$file"; exit 1; }
             cmp "dist/agent/$file" "public/agent/$file" || { echo "dist/agent/$file ≠ public/agent/$file"; exit 1; }
           done
+          # Redirects de subpaths declarados (follow-up de #194, F1 review #195):
+          # las reglas se derivan del registro (no se pinea el id del default) y
+          # se exige el archivo emitido con el meta refresh al destino derivado.
+          npm run redirects:check
           # el JSON-LD de la entidad se DERIVA (#140): se parsea el HTML servido
           # y se exige UN Person de primer nivel con @id y UN FAQPage con preguntas
           # (contar strings sería ciego: el @graph de ScholarlyArticle también
