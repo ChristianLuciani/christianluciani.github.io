@@ -20,10 +20,10 @@ import type { NarrativeManifest } from "./types.ts";
  * compartan prefijo. El publicador se prueba en `src/artifact/pages.test.ts`.
  */
 
-const museo = THEMES[DEFAULT_THEME];
+const def = THEMES[DEFAULT_THEME];
 
 function themeWith(patch: Partial<NarrativeManifest>): NarrativeManifest {
-  return { ...museo, ...patch };
+  return { ...def, ...patch };
 }
 
 describe("site — origen", () => {
@@ -90,12 +90,14 @@ describe("site — path del tema", () => {
 
 describe("site — dirección de un tema", () => {
   it("sale del manifest del tema cuando no hay overrides", () => {
-    expect(resolveThemeAddress(museo, {})).toEqual({
+    // `def` ES el default: su raíz la deriva resolveThemeAddress, no su path.
+    expect(resolveThemeAddress(def, {})).toEqual({
       origin: DEFAULT_ORIGIN,
       base: "",
       path: ""
     });
-    expect(resolveThemeAddress(themeWith({ path: "ingenieria" }), {})).toEqual({
+    // Un tema NO default publica en su subpath canónico declarado.
+    expect(resolveThemeAddress(themeWith({ id: "otro", path: "ingenieria" }), {})).toEqual({
       origin: DEFAULT_ORIGIN,
       base: "",
       path: "ingenieria"
@@ -104,7 +106,7 @@ describe("site — dirección de un tema", () => {
 
   it("SITE_ORIGIN/SITE_BASE overridean la dirección declarada", () => {
     expect(
-      resolveThemeAddress(themeWith({ path: "ingenieria" }), {
+      resolveThemeAddress(themeWith({ id: "otro", path: "ingenieria" }), {
         SITE_ORIGIN: "https://x.test/",
         SITE_BASE: "repo/"
       })
@@ -172,10 +174,14 @@ describe("site — registro y artefacto", () => {
   });
 
   it("los paths publicados son únicos y el default es el único en la raíz", () => {
-    const paths = Object.values(THEMES).map((narrative) => normalizeThemePath(narrative.path));
-    expect(new Set(paths).size).toBe(paths.length);
-    expect(THEMES[DEFAULT_THEME].path).toBe("");
-    expect(Object.values(THEMES).filter((narrative) => narrative.path === "")).toHaveLength(1);
+    // Subpaths canónicos declarados: únicos entre sí.
+    const declared = Object.values(THEMES).map((narrative) => normalizeThemePath(narrative.path));
+    expect(new Set(declared).size).toBe(declared.length);
+    // Direcciones DERIVADAS: únicas, y sólo el default cae en la raíz.
+    const derived = Object.values(THEMES).map((narrative) => resolveThemeAddress(narrative, {}).path);
+    expect(new Set(derived).size).toBe(derived.length);
+    expect(resolveThemeAddress(THEMES[DEFAULT_THEME], {}).path).toBe("");
+    expect(derived.filter((path) => path === "")).toHaveLength(1);
   });
 
   it("el build sin SITE_THEME publica todo el registro; con selector, sólo ese tema", () => {

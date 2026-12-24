@@ -42,6 +42,29 @@ export interface AssembleOptions {
  * salas, numeración y navegación salen de ahí. `withNarrative` restaura la
  * anterior incluso si un template lanza, así que el proceso no queda sucio.
  */
+/**
+ * CV DOCUMENT ONLINE — interruptor del documento CV imprimible.
+ *
+ * En `false` los bloques `#print-cv` / `#print-cv-en` NO se emiten: el CV no
+ * viaja en el HTML servido (ni en el source ni por Ctrl+P, que imprime la
+ * página normal porque la regla de print de la piel va scopeada con `:has()`).
+ * Ocultar el botón no alcanza: un bot lee el source. El renderizador
+ * `printCvHtml` se conserva intacto para reactivar el documento con `true`.
+ * El botón de descarga sigue en el DOM oculto (CV_DOWNLOAD_VISIBLE en
+ * cover_html.ts); los hechos del CV siguen en las salas visibles del sitio.
+ */
+export const CV_DOCUMENT_ONLINE = false;
+
+/**
+ * true si la clave del pack quedó sin superficie en el render por el gate del
+ * documento CV: su único consumidor es `printCvHtml`, que se conserva intacto
+ * y se prueba directo (print_cv.test.ts). Los gates de claves huérfanas
+ * (themes:check y los tests de copy) la saltan mientras el documento esté apagado.
+ */
+export function copyKeyGatedOff(key: string): boolean {
+  return !CV_DOCUMENT_ONLINE && key.startsWith("print.");
+}
+
 export function assembleHtml({ theme = DEFAULT_THEME }: AssembleOptions = {}): string {
   const narrative = typeof theme === "string" ? resolveTheme(theme) : theme;
   return withNarrative(narrative, () =>
@@ -50,8 +73,11 @@ export function assembleHtml({ theme = DEFAULT_THEME }: AssembleOptions = {}): s
     // El print deriva del SSOT (CvProfile): el snapshot es `as const`, de ahí el cast.
     // Dos variantes deterministas (ES `#print-cv`, EN `#print-cv-en`): la piel
     // del tema muestra en `@media print` la del `html[lang]` activo (#160).
-    printCvHtml(PROFILE as unknown as CvProfile) +
-    printCvHtml(PROFILE as unknown as CvProfile, "en") +
+    // Compuertado por CV_DOCUMENT_ONLINE: apagado, el CV no está en el HTML.
+    (CV_DOCUMENT_ONLINE
+      ? printCvHtml(PROFILE as unknown as CvProfile) +
+        printCvHtml(PROFILE as unknown as CvProfile, "en")
+      : "") +
     coverHtml() +
     heroHtml() +
     // Feed estático (#117): chrome, no hecho citable; va bajo el bloque de

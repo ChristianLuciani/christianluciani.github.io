@@ -5,7 +5,7 @@ import { projectKey } from "../cv/proyectos.ts";
 import { PROFILE } from "../../data/profile.generated.ts";
 import type { CvProfile } from "../../data/profile.types.ts";
 import { proyectosDe, publicadosDe } from "../../data/proyectos.ts";
-import { THEMES, themeIds } from "../../themes/index.ts";
+import { THEMES, themeIds, withNarrative } from "../../themes/index.ts";
 import { factUniverse, allFacts } from "./facts.ts";
 import { CURATIONS, curationFor, curatedOrder, isExcluded } from "./index.ts";
 import { activeCuration } from "./active.ts";
@@ -213,7 +213,10 @@ describe("salas y registro de temas", () => {
   });
 
   it("la curación activa es la del tema vigente (render)", () => {
-    expect(activeCuration()).toBe(MUSEO_CURATION);
+    // El contrato no fija QUÉ tema es el default: activeCuration() tiene que
+    // seguir a la narrativa activa. withNarrative restaura al salir.
+    expect(withNarrative(THEMES.museo, () => activeCuration())).toBe(MUSEO_CURATION);
+    expect(withNarrative(THEMES.ingenieria, () => activeCuration())).toBe(curationFor("ingenieria"));
   });
 });
 

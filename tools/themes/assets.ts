@@ -158,7 +158,7 @@ function pagesOf(
   }
   return {
     pages: themes.map((theme, index) => ({
-      page: pageFile(theme.path),
+      page: pageFile(addresses[index].path),
       url: pageUrl(addresses[index])
     })),
     addresses,

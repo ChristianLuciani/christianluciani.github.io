@@ -26,6 +26,13 @@ import {
 } from "./sala_html";
 import { museo } from "../themes/museo/narrative";
 
+// marcoHtml/bastidorHtml/roomsHtml leen la curación y la voz ACTIVAS. La
+// mayoría de este archivo fija el contrato bajo `museo` (sus fichas, su split
+// publicado/en-desarrollo): instala ese tema explícitamente en vez de depender
+// de cuál sea el default del registro. Los tests que ejercen `ingenieria`
+// activan su tema dentro del test.
+activateTheme("museo");
+
 const profile = PROFILE as unknown as CvProfile;
 const FRISO = frisoHtml(profile);
 

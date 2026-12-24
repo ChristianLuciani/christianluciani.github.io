@@ -17,10 +17,12 @@ export interface Section {
 }
 
 /** Marcadores de apertura en el orden en que `assembleHtml()` los emite. */
-const FIXED_STARTS: { name: string; marker: string }[] = [
-  { name: "print-cv", marker: '<div id="print-cv"' },
+const FIXED_STARTS: { name: string; marker: string; optional?: boolean }[] = [
+  // Opcionales: el documento CV se compuerta con CV_DOCUMENT_ONLINE
+  // (src/templates/index.ts); apagado, los bloques no existen y no son error.
+  { name: "print-cv", marker: '<div id="print-cv"', optional: true },
   // Variante EN del print (#160): bloque hermano, mismo layout, texto EN.
-  { name: "print-cv-en", marker: '<div id="print-cv-en"' },
+  { name: "print-cv-en", marker: '<div id="print-cv-en"', optional: true },
   { name: "cover", marker: '<header class="hud">' },
   { name: "hero", marker: '<section id="hero">' },
   { name: "plano", marker: '<section id="room-plano">' }
@@ -36,9 +38,12 @@ const BODY_CLOSE = "</body>";
 export function sectionsOf(html: string): Section[] {
   const marks: { name: string; at: number }[] = [{ name: "head", at: 0 }];
 
-  for (const { name, marker } of FIXED_STARTS) {
+  for (const { name, marker, optional } of FIXED_STARTS) {
     const at = html.indexOf(marker);
-    if (at < 0) throw new Error(`golden: falta el marcador de la sección "${name}": ${marker}`);
+    if (at < 0) {
+      if (optional) continue;
+      throw new Error(`golden: falta el marcador de la sección "${name}": ${marker}`);
+    }
     marks.push({ name, at });
   }
 

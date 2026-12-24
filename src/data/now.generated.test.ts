@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { t } from "../content/copy.ts";
 import { assembleHtml } from "../templates/index.ts";
 import { nowHtml } from "../templates/now_html.ts";
 import type { NowSnapshot } from "./now.types.ts";
@@ -136,7 +137,9 @@ describe("snapshot now/v1 — contrato del productor", () => {
   it("el snapshot vacío es válido (contrato del productor)", () => {
     const empty = validateSnapshot({ schema: "now/v1", asOf: "2026-11-05T20:00:33Z", items: [] });
     expect(empty.items).toEqual([]);
-    expect(nowHtml(empty)).toContain("Nada en vuelo.");
+    // El mensaje de feed vacío es copy del pack del tema activo: se deriva del
+    // pack (t("now.empty")), no se hardcodea el texto de un tema concreto.
+    expect(nowHtml(empty)).toContain(t("now.empty"));
     expect(nowHtml(empty)).not.toContain('class="now-list"');
   });
 

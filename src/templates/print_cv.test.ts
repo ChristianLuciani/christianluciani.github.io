@@ -20,12 +20,19 @@ import { orgEs } from "../content/cv/org";
 import { PROFILE_PROSE, profileProse } from "../content/cv/profile-prose";
 import { PROFILE } from "../data/profile.generated";
 import type { CvProfile } from "../data/profile.types";
-import { assembleHtml } from "./index";
+import { assembleHtml, CV_DOCUMENT_ONLINE } from "./index";
 import { printCvHtml } from "./print_cv_html";
 import { PRINT_LOGO_PATH, PRINT_RULE_COLOR } from "./print-tokens";
 import { SKIN_SOURCE, emitSkinCss, tokenDeclarations } from "../themes/museo/skin.ts";
 import { skinCss, skinFor } from "../themes/skin.ts";
-import { themeIds } from "../themes/index.ts";
+import { activateTheme, themeIds } from "../themes/index.ts";
+
+// printCvHtml y printCvCuration leen la curación ACTIVA. Este archivo fija el
+// contrato del print-CV bajo la curación de `museo` (EXPERIENCE_SECTIONS de
+// curation/museo, «Trayectoria»): instala ese tema explícitamente en vez de
+// depender de cuál sea el default del registro. Se activa ANTES de los const
+// de abajo (HTML, EN_CURATION) para que rendericen bajo museo.
+activateTheme("museo");
 
 const profile = PROFILE as unknown as CvProfile;
 const HTML = printCvHtml(profile);
@@ -153,12 +160,19 @@ describe("print-CV — footer de procedencia (solo print)", () => {
     expect(printCvHtml(fixture)).toContain(printCvCuration().labels.footerNoDate);
   });
 
-  it("vive dentro de #print-cv, que está oculto en pantalla y visible al imprimir", () => {
-    // Una variante por idioma (#160): un footer en cada bloque.
-    expect(occurrences(ASSEMBLED, 'class="p-footer"')).toBe(2);
-    const footer = ASSEMBLED.indexOf('class="p-footer"');
-    expect(footer).toBeGreaterThan(ASSEMBLED.indexOf('id="print-cv"'));
-    expect(footer).toBeLessThan(ASSEMBLED.indexOf('<header class="hud">'));
+  it("el ensamblado publica el documento CV sólo si CV_DOCUMENT_ONLINE", () => {
+    if (CV_DOCUMENT_ONLINE) {
+      // Una variante por idioma (#160): un footer en cada bloque.
+      expect(occurrences(ASSEMBLED, 'class="p-footer"')).toBe(2);
+      const footer = ASSEMBLED.indexOf('class="p-footer"');
+      expect(footer).toBeGreaterThan(ASSEMBLED.indexOf('id="print-cv"'));
+      expect(footer).toBeLessThan(ASSEMBLED.indexOf('<header class="hud">'));
+    } else {
+      // Apagado: el CV no viaja en el HTML servido (ni source ni Ctrl+P).
+      expect(ASSEMBLED).not.toContain('id="print-cv"');
+      expect(ASSEMBLED).not.toContain('class="p-footer"');
+    }
+    // La regla de pantalla de la piel sigue emitida (dormida si no hay bloques).
     expect(ASSEMBLED).toContain("#print-cv, #print-cv-en { display:none; }");
   });
 
@@ -443,7 +457,11 @@ describe("print-CV — #160: variante EN y alternancia por idioma", () => {
     expect(EN).not.toContain("#print-cv .p-footer");
   });
 
-  it("el ensamblador publica las dos variantes, en orden ES → EN", () => {
+  it("el ensamblador publica las dos variantes, en orden ES → EN (si el CV está online)", () => {
+    if (!CV_DOCUMENT_ONLINE) {
+      expect(ASSEMBLED).not.toContain('id="print-cv"');
+      return;
+    }
     const es = ASSEMBLED.indexOf('id="print-cv"');
     const en = ASSEMBLED.indexOf('id="print-cv-en"');
     expect(es).toBeGreaterThan(-1);
@@ -550,7 +568,9 @@ describe("print-CV — #160: variante EN y alternancia por idioma", () => {
     for (const id of themeIds()) {
       const skin = skinCss(skinFor(id).source, PRINT_RULE_COLOR);
       expect(skin, `piel de ${id}`).toContain('#print-cv, #print-cv-en { display:none; }');
-      expect(skin, `piel de ${id}`).toContain("body > *:not(#print-cv):not(#print-cv-en)");
+      expect(skin, `piel de ${id}`).toContain(
+        "body:has(#print-cv) > *:not(#print-cv):not(#print-cv-en)"
+      );
       expect(skin, `piel de ${id}`).toContain(
         'html[lang="en"] #print-cv { display:none !important; }'
       );

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { baselineFile } from "../../../tools/golden/paths.ts";
+import { baselinePathFor } from "../../../tools/golden/paths.ts";
 import { PRINT_RULE_COLOR } from "../../templates/print-tokens.ts";
 import { AA_DEBT, SKIN_CONTRAST_PAIRS, contrastRatio, parseColor, resolvePair } from "./contrast.ts";
 import {
@@ -35,7 +35,9 @@ import {
  * con `Golden-Cambio: render`, no un efecto colateral de este archivo.
  */
 
-const GOLDEN_PATH = baselineFile(process.cwd());
+// El gate de ESTA piel lee el golden de SU tema (museo), no el del default:
+// `BASELINE_PATH` sigue al default del registro y ya no es necesariamente museo.
+const GOLDEN_PATH = resolve(process.cwd(), baselinePathFor("museo"));
 const GOLDEN = readFileSync(GOLDEN_PATH, "utf8");
 
 /** El `<style>` del baseline congelado, SIN el salto de línea que sigue al tag. */

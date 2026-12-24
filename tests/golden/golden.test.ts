@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assembleHtml } from "../../src/templates/index.ts";
+import { assembleHtml, CV_DOCUMENT_ONLINE } from "../../src/templates/index.ts";
 import { SALAS } from "../../src/cv/salas.ts";
 import { THEMES, themeIds } from "../../src/themes/index.ts";
 import { describeDrift, firstDiff, sectionDrifts, sectionsOf } from "../../tools/golden/sections.ts";
@@ -72,10 +72,17 @@ describe("golden — el render del tema default no cambia", () => {
       expect(drifts.map(describeDrift)).toEqual([]);
     });
 
-    it("el golden cubre head, print, cover, hero, plano, 9 salas y footer", () => {
+    it("el golden cubre las secciones del estado actual (print según CV_DOCUMENT_ONLINE)", () => {
       const names = sectionsOf(requireGolden()).map((s) => s.name);
-      for (const required of ["head", "print-cv", "cover", "hero", "plano", "footer"]) {
-        expect(names, `sección ${required}`).toContain(required);
+      const required = ["head", "cover", "hero", "plano", "footer"];
+      if (CV_DOCUMENT_ONLINE) required.push("print-cv", "print-cv-en");
+      for (const name of required) {
+        expect(names, `sección ${name}`).toContain(name);
+      }
+      if (!CV_DOCUMENT_ONLINE) {
+        // Apagado, el CV no viaja en el HTML: ni el golden ni el render lo tienen.
+        expect(names).not.toContain("print-cv");
+        expect(names).not.toContain("print-cv-en");
       }
       expect(names.filter((n) => n.startsWith("sala-"))).toHaveLength(SALAS.length);
       // El CSS global vive en head: si se extrae a un archivo (FASE 5), el golden

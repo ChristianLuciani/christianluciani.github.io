@@ -5,11 +5,12 @@
  * o la migración a un golden por tema podía dejar una copia mirando un archivo
  * muerto y la guarda pasaba en verde sin comparar nada.
  */
-export const BASELINE_PATH = "tests/golden/museo.html";
+import { DEFAULT_THEME } from "../../src/themes/index.ts";
 
 /**
  * Baseline de UN tema registrado (#133). El default publica en la raíz y su
- * snapshot es `tests/golden/museo.html` — la misma ruta que `BASELINE_PATH`.
+ * snapshot es `tests/golden/<id del default>.html` — la misma ruta que
+ * `BASELINE_PATH`.
  *
  * Un tema nuevo congela su documento en `tests/golden/<id>.html`: el gate de
  * #133 exige ese archivo y `golden.test.ts` compara el render del tema contra
@@ -20,6 +21,13 @@ export const BASELINE_PATH = "tests/golden/museo.html";
 export function baselinePathFor(themeId: string): string {
   return `tests/golden/${themeId}.html`;
 }
+
+/**
+ * Baseline del tema DEFAULT. Se DERIVA del registro (fuente única): cambiar
+ * `DEFAULT_THEME` mover esta ruta sola, sin una copia que pueda quedar mirando
+ * un archivo muerto.
+ */
+export const BASELINE_PATH = baselinePathFor(DEFAULT_THEME);
 
 /**
  * Artefactos de datos que el render consume. Su cambio es la única causa

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { THEMES, activeNarrative } from "../themes/index.ts";
+import { DEFAULT_THEME, THEMES, activeNarrative } from "../themes/index.ts";
 import type { NarrativeManifest } from "../themes/types.ts";
 import { museo } from "../themes/museo/narrative.ts";
 import { assembleHtml } from "./index.ts";
@@ -31,7 +31,7 @@ function variant(): NarrativeManifest {
 
 describe("assembleHtml — selector de tema", () => {
   it("sin opciones renderiza el tema default (I1)", () => {
-    expect(assembleHtml()).toBe(assembleHtml({ theme: "museo" }));
+    expect(assembleHtml()).toBe(assembleHtml({ theme: DEFAULT_THEME }));
   });
 
   it("un tema desconocido falla listando los válidos, no cae al default", () => {
@@ -81,11 +81,11 @@ describe("assembleHtml — selector de tema", () => {
     expect(() => assembleHtml({ theme: sinCopy }), "el render debe lanzar dentro").toThrowError(
       /copy: no existe la clave/
     );
-    expect(activeNarrative()).toBe(THEMES.museo);
+    expect(activeNarrative()).toBe(THEMES[DEFAULT_THEME]);
     expect(assembleHtml()).toBe(baseline);
 
     expect(() => assembleHtml({ theme: variant() })).not.toThrow();
-    expect(activeNarrative()).toBe(THEMES.museo);
+    expect(activeNarrative()).toBe(THEMES[DEFAULT_THEME]);
     expect(assembleHtml()).toBe(baseline);
   });
 });

@@ -495,6 +495,14 @@ function main() {
 
   try {
     const source = readFileSync(input, "utf8");
+    // El documento CV se compuerta con CV_DOCUMENT_ONLINE (src/templates/index.ts):
+    // apagado no hay #print-cv que medir y el gate no tiene nada que verificar.
+    if (!source.includes('id="print-cv"')) {
+      console.log(
+        "[cv-pagination] documento CV apagado (CV_DOCUMENT_ONLINE=false): no hay #print-cv que medir. OK."
+      );
+      process.exit(0);
+    }
     const summaries = [];
 
     for (const variant of VARIANTS) {

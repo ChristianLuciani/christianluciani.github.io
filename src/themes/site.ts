@@ -5,11 +5,11 @@
  * deploy con el que se publica; `SITE_ORIGIN`/`SITE_BASE` los OVERRIDEAN al
  * construir. La dirección de una página es `<origin><base><path>/`:
  *
- *   · `path`   — el subpath del TEMA (`NarrativeManifest.path`): dónde vive su
- *                `index.html`. No duplica assets: el bundle y `public/` se
- *                publican una vez en la raíz del artefacto, así que las rutas
- *                del documento son raíz-absolutas y resuelven desde cualquier
- *                subpath.
+ *   · `path`   — dónde vive el `index.html` del tema. NO se declara libremente:
+ *                la RAÍZ (`""`) la deriva esta función del `DEFAULT_THEME`
+ *                (default.ts), y el `path` declarado del manifest es el subpath
+ *                canónico del tema cuando NO es el default. Cambiar el default
+ *                es editar default.ts, no los manifests.
  *   · `origin` — esquema + host; gobierna `canonical`/`og:url`/`og:image` y el
  *                `sitemap`. No se escribe en el documento renderizado: lo
  *                aplica `src/artifact/pages.ts` al publicar, de modo que el
@@ -24,8 +24,9 @@
  * publicador (`src/artifact/pages.ts`), el build y el smoke de assets.
  */
 import type { NarrativeManifest } from "./types.ts";
+import { DEFAULT_THEME } from "./default.ts";
 
-/** Origen canónico del sitio (default del tema `museo`). */
+/** Origen canónico del sitio (el que declaran todos los temas del registro). */
 export const DEFAULT_ORIGIN = "https://christianluciani.github.io";
 
 /** Dirección publicada de una página: origen + prefijo de deploy + path. */
@@ -102,7 +103,9 @@ export function resolveThemeAddress(
   return {
     origin: normalizeOrigin(env.SITE_ORIGIN ?? theme.site.origin),
     base: normalizeDeployBase(env.SITE_BASE ?? theme.site.base),
-    path: normalizeThemePath(theme.path)
+    // La raíz la deriva el DEFAULT (default.ts): el path declarado es el
+    // subpath canónico del tema cuando NO es el default.
+    path: theme.id === DEFAULT_THEME ? "" : normalizeThemePath(theme.path)
   };
 }
 
