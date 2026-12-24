@@ -58,10 +58,15 @@ describe("agent manifest — 4 tools con JSON Schema y endpoint", () => {
 });
 
 describe("shapes de salida desde PROFILE", () => {
-  it("profile.json expone identidad, experiencia, skills y source", () => {
+  it("profile.json expone identidad, rol vigente, skills y source (sin hechos del CV)", () => {
     const json = profileJson(P) as Record<string, unknown>;
     expect(json.name).toBe("Christian Luciani");
-    expect(Array.isArray(json.experience)).toBe(true);
+    expect(typeof json.currentRole).toBe("string");
+    expect((json.currentRole as string).length).toBeGreaterThan(0);
+    // Los hechos del CV no viajan en el endpoint: el documento está offline.
+    expect(json.experience).toBeUndefined();
+    expect(json.education).toBeUndefined();
+    expect(json.credentials).toBeUndefined();
     expect(Array.isArray(json.skills)).toBe(true);
     expect((json.source as { commit: string }).commit).toBe(PROFILE_COMMIT);
   });
@@ -90,18 +95,20 @@ describe("chat-context.json — sólo perfil público, ≤ 6k tokens, secciones 
     }
   });
 
-  it("cubre TODO lo público que el issue §2.5 nombra: educación, idiomas, credenciales, artifacts, FAQ", () => {
+  it("cubre lo público SIN los hechos del CV: proyectos, skills, idiomas, artifacts, FAQ", () => {
     const ids = ctx.sections.map((s) => s.id);
-    for (const id of ["identity", "experience", "education", "projects", "skills", "languages", "credentials", "artifacts", "publications", "faq", "links"]) {
+    for (const id of ["identity", "projects", "skills", "languages", "artifacts", "publications", "faq", "links"]) {
       expect(ids).toContain(id);
     }
-    // El chat no debe negar hechos públicos: nivel de inglés y título de física están.
+    for (const id of ["experience", "education", "credentials"]) {
+      expect(ids).not.toContain(id);
+    }
+    // El chat no debe negar hechos públicos: nivel de inglés sigue está.
     const languages = ctx.sections.find((s) => s.id === "languages")!;
     expect(languages.text).toMatch(/English \(intermediate\)/);
-    const education = ctx.sections.find((s) => s.id === "education")!;
-    expect(education.text).toMatch(/B\.Sc\. in Physics/);
-    const credentials = ctx.sections.find((s) => s.id === "credentials")!;
-    expect(credentials.text).toMatch(/Radiological Protection/);
+    // El rol vigente viaja en identity como string (no como historia).
+    const identity = ctx.sections.find((s) => s.id === "identity")!;
+    expect(identity.text).toContain(currentRoleEn(P));
   });
 
   it("cabe en el budget de 6k tokens", () => {
@@ -156,7 +163,7 @@ describe("ejecución determinista de tools (loader inyectado)", () => {
 describe("provenance verify — regla de recencia + divergencia inyectada", () => {
   const json = profileJson(P) as {
     name: string;
-    experience: { role: { en: string }; start: string; end?: string }[];
+    currentRole: string;
     projects: { name: string }[];
   };
 
@@ -173,14 +180,17 @@ describe("provenance verify — regla de recencia + divergencia inyectada", () =
       ]
     };
     expect(currentRoleEn(synthetic)).toBe("Vigente");
-    // En el perfil real, experience[0] NO es el vigente (end 2026-01-01 < present)
-    expect(json.experience[0].end).not.toBe("present");
-    expect(currentRoleEn(json)).toBe(json.experience.find((e) => e.end === "present")!.role.en);
+    // El currentRole declarado (profile.json) tiene prioridad sobre la derivación.
+    expect(currentRoleEn({ currentRole: "Declarado", ...synthetic })).toBe("Declarado");
+    // En el SSOT real, experience[0] NO es el vigente (end 2026-01-01 < present),
+    // y el export deriva el mismo string que la regla de recencia.
+    expect(P.experience[0].end).not.toBe("present");
+    expect(json.currentRole).toBe(currentRoleEn(P));
   });
 
   const facts = [
     { id: "name" as const, value: json.name },
-    { id: "lastRole" as const, value: currentRoleEn(json) },
+    { id: "lastRole" as const, value: currentRoleEn(P) },
     { id: "project" as const, value: json.projects.find((p) => p.name.includes("Kontablo"))!.name }
   ];
 
@@ -193,8 +203,8 @@ describe("provenance verify — regla de recencia + divergencia inyectada", () =
     const checks = checkFacts(tampered, json);
     expect(checks.find((c) => c.id === "name")!.ok).toBe(false);
     expect(checks.filter((c) => c.ok)).toHaveLength(2);
-    // y si el DOM muestra el naive experience[0], el check de lastRole falla
-    const naive = facts.map((f) => (f.id === "lastRole" ? { ...f, value: json.experience[0].role.en } : f));
+    // y si el DOM muestra el naive experience[0] del SSOT, el check de lastRole falla
+    const naive = facts.map((f) => (f.id === "lastRole" ? { ...f, value: P.experience[0].role.en } : f));
     expect(checkFacts(naive, json).find((c) => c.id === "lastRole")!.ok).toBe(false);
   });
 });

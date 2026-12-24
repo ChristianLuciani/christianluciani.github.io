@@ -16,8 +16,7 @@ import {
  */
 
 describe("themes — registro", () => {
-  it("el tema default existe y es la raíz del sitio", () => {
-    expect(DEFAULT_THEME).toBe("museo");
+  it("el tema default existe y está registrado (el id NO se pinea: es config de default.ts)", () => {
     expect(Object.keys(THEMES)).toContain(DEFAULT_THEME);
   });
 
@@ -35,17 +34,26 @@ describe("themes — registro", () => {
       expect(narrative.meta.title.trim(), `meta.title de ${key}`).not.toBe("");
       expect(narrative.meta.description.trim(), `meta.description de ${key}`).not.toBe("");
       expect(narrative.meta.ogImage.trim(), `meta.ogImage de ${key}`).not.toBe("");
-      // Dirección declarada por el tema (SPEC §8 FASE 5.5): valida y normalizada.
-      expect(resolveThemeAddress(narrative, {}), `site de ${key}`).toEqual({
-        origin: normalizeOrigin(narrative.site.origin, `site.origin de ${key}`),
-        base: normalizeDeployBase(narrative.site.base, `site.base de ${key}`),
-        path: normalizeThemePath(narrative.path)
-      });
+      // Dirección del tema: origen/base declarados se normalizan acá. El path
+      // DERIVADO no re-implementa el predicado de resolveThemeAddress (F3 de la
+      // review de #194): basta la propiedad «raíz o subpath declarado»; la
+      // unicidad de paths y el único-en-raíz los pinea site.test.ts.
+      const address = resolveThemeAddress(narrative, {});
+      expect(address.origin, `origin de ${key}`).toBe(
+        normalizeOrigin(narrative.site.origin, `site.origin de ${key}`)
+      );
+      expect(address.base, `base de ${key}`).toBe(
+        normalizeDeployBase(narrative.site.base, `site.base de ${key}`)
+      );
+      expect(
+        address.path === "" || address.path === normalizeThemePath(narrative.path),
+        `path de ${key}`
+      ).toBe(true);
     }
   });
 
-  it("el tema default publica en la raíz", () => {
-    expect(THEMES[DEFAULT_THEME].path).toBe("");
+  it("el tema default publica en la raíz (derivado, no declarado)", () => {
+    expect(resolveThemeAddress(THEMES[DEFAULT_THEME], {}).path).toBe("");
   });
 });
 

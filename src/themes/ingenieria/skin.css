@@ -1094,6 +1094,9 @@ a { color:inherit; }
   opacity:0; animation:fadeUp 1s 1s both;
 }
 #btn-download:hover { background:var(--teal-18); box-shadow:0 0 20px var(--teal-25); }
+/* Interruptor del template (CV_DOWNLOAD_VISIBLE en cover_html.ts): con el botón
+   apagado viaja el atributo `hidden` y esta regla le gana al display:flex de arriba. */
+#btn-download[hidden] { display:none; }
 
 /* ══════════════════════════════════════════════
    ESTILOS DE IMPRESIÓN — CV plano A4
@@ -1104,7 +1107,9 @@ a { color:inherit; }
 #print-cv, #print-cv-en { display:none; }
 
 @media print {
-  body > *:not(#print-cv):not(#print-cv-en) { display:none !important; }
+  /* Solo cuando el documento CV existe (CV_DOCUMENT_ONLINE): si los bloques
+     #print-cv no están en el DOM, imprimir sale la página normal, no en blanco. */
+  body:has(#print-cv) > *:not(#print-cv):not(#print-cv-en) { display:none !important; }
   canvas,#loader,#nav,#progress,#btn-download,#btn-sound,#btn-lang,.hud { display:none !important; }
   #print-cv, #print-cv-en { display:block !important; font-family:Georgia,serif; font-size:11pt; color:var(--print-ink); line-height:1.6; padding:2cm; background:var(--print-paper); }
   /* Alternancia por idioma: la variante del OTRO idioma no llega al PDF. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assembleHtml } from "../templates/index.ts";
+import { assembleHtml, CV_DOCUMENT_ONLINE } from "../templates/index.ts";
 import { DEFAULT_ORIGIN, type SiteAddress } from "../themes/site.ts";
 import {
   SOURCE_ENTRY,
@@ -7,6 +7,7 @@ import {
   injectEntry,
   pageFile,
   publishPage,
+  redirectHtml,
   sitemapXml,
   withArtifactBase
 } from "./pages.ts";
@@ -210,6 +211,30 @@ describe("pages — publicar", () => {
       '<meta property="og:url" content="https://christianluciani.github.io/">\n' +
       "</head></html>";
     expect(() => publishPage(document, ROOT, new Map(), "../x")).toThrow(/data-theme/);
+  });
+
+  it("declara el estado del documento CV en un meta del artefacto (F2 review #194)", () => {
+    const { html } = publishPage(DOCUMENT, ROOT);
+    expect(html).toContain(`<meta name="cv-document-online" content="${CV_DOCUMENT_ONLINE}">`);
+    // Idempotente: publicar dos veces no duplica el meta.
+    const twice = publishPage(html, ROOT).html;
+    expect(twice.match(/name="cv-document-online"/g)).toHaveLength(1);
+    // El render fuente (golden) no lo lleva: es del artefacto, como data-theme.
+    expect(assembleHtml()).not.toContain("cv-document-online");
+  });
+});
+
+describe("pages — redirect de subpath declarado", () => {
+  it("meta refresh inmediato al destino, canonical y noindex", () => {
+    const html = redirectHtml("/");
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/">');
+    expect(html).toContain('<link rel="canonical" href="/">');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain('<a href="/">');
+  });
+
+  it("el destino lleva el prefijo de deploy cuando lo hay", () => {
+    expect(redirectHtml("/repo/")).toContain('content="0; url=/repo/"');
   });
 });
 

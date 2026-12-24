@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { HERO_NAV, SALAS } from "./salas";
 import { museo } from "../themes/museo/narrative.ts";
+import { activateTheme } from "../themes/index.ts";
 import {
   mapExtra,
   navDotsHtml,
@@ -10,6 +11,12 @@ import {
   sectionId,
   visibleSalas
 } from "./render";
+
+// Los derivados (visibleSalas, navTargets, numFor, roomEnList, mapExtra,
+// navDotsHtml) leen la narrativa ACTIVA. Este archivo fija su contrato bajo
+// `museo` (voz de SALAS, 8 visibles, numeración 01..08): instala ese tema
+// explícitamente en vez de depender de cuál sea el default del registro.
+activateTheme("museo");
 
 const IDS = [
   "proyectos",

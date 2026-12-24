@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assembleHtml } from "./index.ts";
 import { museo } from "../themes/museo/narrative.ts";
+import { DEFAULT_THEME, THEMES } from "../themes/index.ts";
 import type { NarrativeManifest } from "../themes/types.ts";
 import { DEFAULT_ORIGIN } from "../themes/site.ts";
 
@@ -17,11 +18,14 @@ import { DEFAULT_ORIGIN } from "../themes/site.ts";
 
 describe("head — metadata del manifest", () => {
   const html = assembleHtml();
+  // El render sin selector es el del tema DEFAULT: la paridad se mide contra
+  // SU manifest, no contra el de un tema concreto.
+  const meta = THEMES[DEFAULT_THEME].meta;
 
   it("title/description/og:image salen de narrative.meta", () => {
-    expect(html).toContain(`<title>${museo.meta.title}</title>`);
-    expect(html).toContain(`content="${museo.meta.description}"`);
-    expect(html).toContain(`content="${DEFAULT_ORIGIN}${museo.meta.ogImage}"`);
+    expect(html).toContain(`<title>${meta.title}</title>`);
+    expect(html).toContain(`content="${meta.description}"`);
+    expect(html).toContain(`content="${DEFAULT_ORIGIN}${meta.ogImage}"`);
     expect(html.match(/property="og:image"/g)).toHaveLength(1);
   });
 

@@ -22,6 +22,7 @@ interface ExperienceLike {
 
 interface ProfileJsonLike {
   name?: string;
+  currentRole?: string;
   experience?: ExperienceLike[];
   projects?: { name: string }[];
 }
@@ -37,8 +38,18 @@ export function recencyKey(item: { start: string; end?: string }): string {
   return end === "present" ? "9999-12-31" : end;
 }
 
-/** Rol vigente: primero por recencia (end desc, start desc). */
-export function currentRoleEn(profile: { experience?: ExperienceLike[] }): string {
+/**
+ * Rol vigente. Si el perfil ya lo declara como string (`currentRole`, la
+ * proyección que sirve profile.json — que ya no expone el array experience),
+ * se usa tal cual; si no, se deriva de `experience` por la regla de recencia
+ * (el SSOT no garantiza orden, así que `experience[0]` NO es necesariamente
+ * el rol vigente). Ambas ramas dan el mismo string para el mismo SSOT.
+ */
+export function currentRoleEn(profile: {
+  currentRole?: string;
+  experience?: ExperienceLike[];
+}): string {
+  if (profile.currentRole) return profile.currentRole;
   const experience = profile.experience ?? [];
   if (experience.length === 0) return "";
   const sorted = [...experience].sort(

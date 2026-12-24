@@ -54,7 +54,7 @@ van al sitemap.
 | **Agent interface** | contrato de tools + JSON Schema + endpoints estáticos; la consola hace **GET** a `/agent/*.json` y aplica el filtro del input (determinista). Sin modelo, sin key (la UI lo dice). | `src/client/agent-console.ts` + `src/agent/execute.ts` |
 | **MCP server** | MCP real por stdio, Node estándar, sin red ni secretos; la página documenta el contrato y el snippet de config. | `mcp/server.mjs` |
 | **Fit explorer** | pega un JD → matcher determinista sobre PROFILE con mapa de sinónimos; evidencia con links o gap declarado. Sin LLM, sin score opaco. | `src/fit/matcher.ts` + `src/client/fit.ts` |
-| **Provenance** | badge `profile-data @ <sha> · pasco <ver> · schema vX · <fecha>` y botón Verify que compara 3 hechos del DOM contra `profile.json`. El "último rol" usa la regla de recencia del repo (`end === "present"` = vigente), no `experience[0]`. | `src/agent/verify.ts` + `src/client/provenance.ts` |
+| **Provenance** | badge `profile-data @ <sha> · pasco <ver> · schema vX · <fecha>` y botón Verify que compara 3 hechos del DOM contra `profile.json`. El "último rol" usa la regla de recencia del repo (`end === "present"` = vigente), no `experience[0]`, y se compara contra el string `currentRole` que expone `profile.json`. | `src/agent/verify.ts` + `src/client/provenance.ts` |
 | **Chat grounded** | preguntas sobre el perfil respondidas sólo desde el contexto público, con la API key en el proxy server-side. | `src/client/chat.ts` + `workers/chat/` |
 
 ## Datos para agentes: `public/agent/`
@@ -65,8 +65,13 @@ filtrado aguas arriba por `sync-profile.ts`):
 - `manifest.json` — 4 tools (`get_profile`, `list_projects`, `get_project`,
   `search_publications`), cada uno con `inputSchema` y `endpoint` estático.
 - `profile.json` / `projects.json` / `publications.json` — datos públicos.
+  `profile.json` NO expone `experience`/`education`/`credentials`: con el
+  documento CV offline (follow-up de #194) los hechos del CV no viajan en
+  endpoints legibles por máquinas; queda sólo `currentRole` (string, el rol
+  vigente que ya es visible en el hero), que alimentan Verify y Fit.
 - `chat-context.json` — contexto del chat (≤ 6k tokens), secciones con `id`,
   `text` y `sources[]`; incluye la FAQ pública derivada del JSON-LD (#140).
+  Tampoco proyecta las secciones de experiencia/educación/credenciales.
 
 Drift: `src/agent/agent.test.ts` compara byte a byte los archivos commiteados
 con los regenerados; `npm run agent:check` es el gate de CLI.

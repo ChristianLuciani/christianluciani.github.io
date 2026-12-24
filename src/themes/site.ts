@@ -5,11 +5,11 @@
  * deploy con el que se publica; `SITE_ORIGIN`/`SITE_BASE` los OVERRIDEAN al
  * construir. La dirección de una página es `<origin><base><path>/`:
  *
- *   · `path`   — el subpath del TEMA (`NarrativeManifest.path`): dónde vive su
- *                `index.html`. No duplica assets: el bundle y `public/` se
- *                publican una vez en la raíz del artefacto, así que las rutas
- *                del documento son raíz-absolutas y resuelven desde cualquier
- *                subpath.
+ *   · `path`   — dónde vive el `index.html` del tema. NO se declara libremente:
+ *                la RAÍZ (`""`) la deriva esta función del `DEFAULT_THEME`
+ *                (default.ts), y el `path` declarado del manifest es el subpath
+ *                canónico del tema cuando NO es el default. Cambiar el default
+ *                es editar default.ts, no los manifests.
  *   · `origin` — esquema + host; gobierna `canonical`/`og:url`/`og:image` y el
  *                `sitemap`. No se escribe en el documento renderizado: lo
  *                aplica `src/artifact/pages.ts` al publicar, de modo que el
@@ -24,8 +24,9 @@
  * publicador (`src/artifact/pages.ts`), el build y el smoke de assets.
  */
 import type { NarrativeManifest } from "./types.ts";
+import { DEFAULT_THEME } from "./default.ts";
 
-/** Origen canónico del sitio (default del tema `museo`). */
+/** Origen canónico del sitio (el que declaran todos los temas del registro). */
 export const DEFAULT_ORIGIN = "https://christianluciani.github.io";
 
 /** Dirección publicada de una página: origen + prefijo de deploy + path. */
@@ -102,13 +103,53 @@ export function resolveThemeAddress(
   return {
     origin: normalizeOrigin(env.SITE_ORIGIN ?? theme.site.origin),
     base: normalizeDeployBase(env.SITE_BASE ?? theme.site.base),
-    path: normalizeThemePath(theme.path)
+    // La raíz la deriva el DEFAULT (default.ts): el path declarado es el
+    // subpath canónico del tema cuando NO es el default.
+    path: theme.id === DEFAULT_THEME ? "" : normalizeThemePath(theme.path)
   };
 }
 
 /** URL canónica de la página de un tema: `<origin><base><path>/`. */
 export function pageUrl(address: SiteAddress): string {
   return `${address.origin}${address.base}${address.path ? `/${address.path}` : ""}/`;
+}
+
+/** Redirect que el artefacto debe emitir para una URL vieja. */
+export interface DeclaredRedirect {
+  /** Subpath declarado (canónico) que ya no publica, p.ej. "ingenieria". */
+  readonly from: string;
+  /** Ruta raíz-absoluta destino, p.ej. "/" o "/repo/". */
+  readonly to: string;
+}
+
+/** Par tema↔address: el pareo lo construye el caller, no esta función. */
+export interface ThemeAddressPair {
+  readonly theme: NarrativeManifest;
+  readonly address: SiteAddress;
+}
+
+/**
+ * Redirects de subpaths DECLARADOS que difieren del DERIVADO: el default
+ * publica en la raíz, así que su subpath canónico (el del manifest) queda sin
+ * página y la URL vieja daría 404. GitHub Pages es estático (no hay redirects
+ * de servidor), así que el build emite una página HTML de redirect
+ * (pages.ts§redirectHtml) por cada regla. Cambiar el default en default.ts
+ * mueve el redirect solo: la regla se deriva, no se declara.
+ *
+ * Recibe PAREJAS tema↔address (no dos arrays posicionales): no hay
+ * precondición de alineación que cumplir (F3 de la review de #195). El destino
+ * se deriva de `pageUrl` menos el origen: una sola superficie compone
+ * `<base><path>/` (F2 de la review de #195).
+ */
+export function declaredRedirects(pairs: readonly ThemeAddressPair[]): DeclaredRedirect[] {
+  const rules: DeclaredRedirect[] = [];
+  for (const { theme, address } of pairs) {
+    const declared = normalizeThemePath(theme.path);
+    if (declared && declared !== address.path) {
+      rules.push({ from: declared, to: pageUrl(address).slice(address.origin.length) });
+    }
+  }
+  return rules;
 }
 
 /** Ruta con la que el artefacto SIRVE un asset: `<base>/<ruta-raíz>`. */

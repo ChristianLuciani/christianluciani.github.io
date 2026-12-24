@@ -16,6 +16,7 @@ import { heroHtml } from "./hero_html.ts";
 import { nowHtml } from "./now_html.ts";
 import { planoHtml } from "./plano_html.ts";
 import { printCvHtml } from "./print_cv_html.ts";
+import { CV_DOCUMENT_ONLINE } from "./cv-document.ts";
 import { roomsHtml } from "./sala_html.ts";
 import type { CvProfile } from "../data/profile.types.ts";
 import { PROFILE } from "../data/profile.generated.ts";
@@ -35,6 +36,19 @@ export interface AssembleOptions {
   theme?: string | NarrativeManifest;
 }
 
+/** Interruptor del documento CV: la configuración vive en ./cv-document.ts. */
+export { CV_DOCUMENT_ONLINE };
+
+/**
+ * true si la clave del pack quedó sin superficie en el render por el gate del
+ * documento CV: su único consumidor es `printCvHtml`, que se conserva intacto
+ * y se prueba directo (print_cv.test.ts). Los gates de claves huérfanas
+ * (themes:check y los tests de copy) la saltan mientras el documento esté apagado.
+ */
+export function copyKeyGatedOff(key: string): boolean {
+  return !CV_DOCUMENT_ONLINE && key.startsWith("print.");
+}
+
 /**
  * index.html completo (orden = orden histórico del monolito).
  *
@@ -50,8 +64,11 @@ export function assembleHtml({ theme = DEFAULT_THEME }: AssembleOptions = {}): s
     // El print deriva del SSOT (CvProfile): el snapshot es `as const`, de ahí el cast.
     // Dos variantes deterministas (ES `#print-cv`, EN `#print-cv-en`): la piel
     // del tema muestra en `@media print` la del `html[lang]` activo (#160).
-    printCvHtml(PROFILE as unknown as CvProfile) +
-    printCvHtml(PROFILE as unknown as CvProfile, "en") +
+    // Compuertado por CV_DOCUMENT_ONLINE: apagado, el CV no está en el HTML.
+    (CV_DOCUMENT_ONLINE
+      ? printCvHtml(PROFILE as unknown as CvProfile) +
+        printCvHtml(PROFILE as unknown as CvProfile, "en")
+      : "") +
     coverHtml() +
     heroHtml() +
     // Feed estático (#117): chrome, no hecho citable; va bajo el bloque de

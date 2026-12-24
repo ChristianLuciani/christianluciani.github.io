@@ -7,6 +7,14 @@
  */
 import type { CvProfile } from "../data/profile.types.ts";
 
+/**
+ * Perfil que el matcher consume: el CvProfile del SSOT o la proyección servida
+ * en /agent/profile.json, que ya no lleva el array experience pero sí
+ * `currentRole` (string, el rol vigente). Opcional: los llamadores con el SSOT
+ * completo no lo declaran y el corpus sale de experience como antes.
+ */
+export type FitProfile = CvProfile & { readonly currentRole?: string };
+
 export interface FitEvidence {
   claim: string;
   url?: string;
@@ -137,8 +145,8 @@ interface CorpusItem {
 
 const LANGUAGE_NAMES: Record<string, string> = { es: "Spanish", en: "English", fr: "French" };
 
-/** Corpus de evidencia: skills, proyectos, artifacts, experiencia e idiomas. */
-function evidenceCorpus(profile: CvProfile): CorpusItem[] {
+/** Corpus de evidencia: skills, proyectos, artifacts, rol vigente, experiencia e idiomas. */
+function evidenceCorpus(profile: FitProfile): CorpusItem[] {
   const items: CorpusItem[] = [];
   for (const skill of profile.skills) {
     items.push({
@@ -157,6 +165,12 @@ function evidenceCorpus(profile: CvProfile): CorpusItem[] {
   for (const artifact of profile.artifacts ?? []) {
     const description = artifact.description?.en ?? "";
     items.push({ text: `${artifact.title} — ${description}`, url: artifact.locator.url, source: JSON.stringify(artifact) });
+  }
+  // Rol vigente servido como string (profile.json ya no expone experience):
+  // evidencia real del perfil, con su source verbatim para probar que no se
+  // inventa.
+  if (profile.currentRole) {
+    items.push({ text: `Current role: ${profile.currentRole}`, source: profile.currentRole });
   }
   for (const exp of profile.experience) {
     for (const highlight of exp.highlights?.en ?? []) {
@@ -254,7 +268,7 @@ export function matchRequirement(
   };
 }
 
-export function matchJd(jd: string, profile: CvProfile): FitResult {
+export function matchJd(jd: string, profile: FitProfile): FitResult {
   const corpus = evidenceCorpus(profile);
   const concepts = profileConcepts(profile);
   const requirements = extractRequirements(jd).map((text) => matchRequirement(text, corpus, concepts));
@@ -263,6 +277,6 @@ export function matchJd(jd: string, profile: CvProfile): FitResult {
 }
 
 /** Un término suelto contra el corpus del perfil (para el sweep de cobertura). */
-export function matchTerm(term: string, profile: CvProfile): FitRequirement {
+export function matchTerm(term: string, profile: FitProfile): FitRequirement {
   return matchRequirement(term, evidenceCorpus(profile), profileConcepts(profile));
 }

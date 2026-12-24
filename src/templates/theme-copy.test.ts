@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { assembleHtml } from "./index.ts";
-import { THEMES } from "../themes/index.ts";
+import { assembleHtml, CV_DOCUMENT_ONLINE } from "./index.ts";
+import { printCvHtml } from "./print_cv_html.ts";
+import { THEMES, withNarrative } from "../themes/index.ts";
+import { PROFILE } from "../data/profile.generated.ts";
+import type { CvProfile } from "../data/profile.types.ts";
 
 /**
  * COPY POR TEMA EN EL RENDER (F2 del pase fresco de #159 · #134).
@@ -32,9 +35,21 @@ describe("render por tema — copy estructural", () => {
   });
 
   it("la cabecera del print-CV publica la sección del pack del tema", () => {
-    expect(INGENIERIA).toContain("<h2>Trayectoria técnica</h2>");
-    expect(INGENIERIA).not.toContain("<h2>Trayectoria</h2>");
-    expect(MUSEO).toContain("<h2>Trayectoria</h2>");
+    if (CV_DOCUMENT_ONLINE) {
+      expect(INGENIERIA).toContain("<h2>Trayectoria técnica</h2>");
+      expect(INGENIERIA).not.toContain("<h2>Trayectoria</h2>");
+      expect(MUSEO).toContain("<h2>Trayectoria</h2>");
+      return;
+    }
+    // Documento compuertado: el contrato (la cabecera sale del pack del tema
+    // ACTIVO, no de una constante capturada con museo) se mide sobre el
+    // renderizador directo con la narrativa de cada tema instalada.
+    const profile = PROFILE as unknown as CvProfile;
+    const ing = withNarrative(THEMES.ingenieria, () => printCvHtml(profile));
+    const mus = withNarrative(THEMES.museo, () => printCvHtml(profile));
+    expect(ing).toContain("<h2>Trayectoria técnica</h2>");
+    expect(ing).not.toContain("<h2>Trayectoria</h2>");
+    expect(mus).toContain("<h2>Trayectoria</h2>");
   });
 
   it("cover y salas también publican la voz del tema (no la del default)", () => {

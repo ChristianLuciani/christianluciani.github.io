@@ -1,21 +1,23 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SALAS } from "./salas";
-import { museo } from "../themes/museo/narrative.ts";
+import { HERO_NAV } from "./salas";
+import { DEFAULT_THEME, THEMES } from "../themes/index.ts";
 import {
   mapExtra,
   navDotsHtml,
-  navTargets,
+  navUnits,
   numFor,
-  roomEnList
+  roomEnList,
+  sectionId
 } from "./render";
 import { planoCellMeta } from "../templates/plano_html";
 
 /**
  * TEST DE PARIDAD (SPEC §4 Fase 1/2): el DOM generado (index.html) debe ser
- * idéntico a lo que deriva SALAS. index.html es GENERADO por build.ts — si este
- * test falla, es un bug de render/salas/templates, no del contenido.
+ * idéntico a lo que deriva la narrativa del tema DEFAULT. index.html es
+ * GENERADO por build.ts — si este test falla, es un bug de render/salas/
+ * templates, no del contenido.
  */
 
 const INDEX_HTML = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
@@ -86,46 +88,55 @@ function htmlPlanoCells(): { href: string; sala: string; num: string; label: str
   return cells;
 }
 
-describe("paridad SALAS ↔ index.html (generado)", () => {
-  it("orden de <section> == orden de SALAS (incl. galería oculta)", () => {
-    expect(htmlRoomIds()).toEqual(SALAS.map((s) => s.id));
+describe("paridad narrativa default ↔ index.html (generado)", () => {
+  // El index.html commiteado es el render del tema DEFAULT (build.test.ts lo
+  // fija byte a byte): la paridad se mide contra ESA narrativa (sus rooms con
+  // la voz aplicada), no contra SALAS ni contra un tema concreto.
+  const narrative = THEMES[DEFAULT_THEME];
+
+  it("orden de <section> == orden de rooms de la narrativa (incl. ocultas)", () => {
+    expect(htmlRoomIds()).toEqual(narrative.rooms.map((s) => s.id));
   });
 
-  it("numeración visible == numFor (01..07); galería oculta con número stale intacto", () => {
-    for (const s of museo.rooms) {
+  it("numeración visible == numFor; las salas ocultas no se numeran", () => {
+    for (const s of narrative.rooms) {
       if (s.hidden) continue;
       expect(htmlRoomNumber(s.id), `room-number de ${s.id}`).toBe(`SALA ${numFor(s.id)}`);
     }
   });
 
-  it("títulos ES == SALAS.titulo (byte a byte)", () => {
-    for (const s of SALAS) {
+  it("títulos ES == rooms.titulo de la narrativa (voz aplicada, byte a byte)", () => {
+    for (const s of narrative.rooms) {
       expect(htmlRoomTitle(s.id), `room-title de ${s.id}`).toBe(s.titulo);
     }
   });
 
-  it("subtítulos ES == SALAS.subtitulo y cubren las claves del MAP", () => {
+  it("subtítulos ES == rooms.subtitulo y cubren las claves del MAP", () => {
     const extra = mapExtra();
-    for (const s of SALAS) {
+    for (const s of narrative.rooms) {
       expect(htmlRoomSubtitle(s.id), `room-subtitle de ${s.id}`).toBe(s.subtitulo);
       expect(extra[s.subtitulo], `EN de ${s.subtitulo}`).toBeDefined();
     }
   });
 
-  it("la función real de cada sala == SALAS.funcion y cubre su clave EN", () => {
+  it("la función real de cada sala == rooms.funcion y cubre su clave EN", () => {
     const extra = mapExtra();
-    for (const s of SALAS) {
+    for (const s of narrative.rooms) {
       expect(htmlRoomFunction(s.id), `room-function de ${s.id}`).toBe(s.funcion);
       expect(extra[s.funcion], `EN de ${s.funcion}`).toBe(s.funcionEn);
     }
   });
 
-  it("nav lateral == navTargets + navLabel", () => {
+  it("nav lateral == hero + unidades de navUnits (los grupos colapsan a una entrada)", () => {
     const dots = htmlNavDots();
-    expect(dots.map((d) => d.target)).toEqual(navTargets());
+    const units = navUnits();
+    expect(dots.map((d) => d.target)).toEqual([
+      HERO_NAV.id,
+      ...units.map((u) => sectionId(u.id))
+    ]);
     expect(dots.map((d) => d.label)).toEqual([
-      "Entrada",
-      ...museo.rooms.filter((s) => !s.hidden).map((s) => s.navLabel)
+      HERO_NAV.navLabel,
+      ...units.map((u) => u.label)
     ]);
     expect(navDotsHtml()).toContain('data-target="room-perfil"');
   });
@@ -141,18 +152,8 @@ describe("paridad SALAS ↔ index.html (generado)", () => {
     expect(cells.some((c) => c.href.includes("galeria"))).toBe(false);
   });
 
-  it("ROOM_EN derivado == baseline de 9 títulos EN (nuevo orden: proyectos primero)", () => {
-    expect(roomEnList()).toEqual([
-      "The <em>Frame</em>",
-      "The <em>Stretcher</em>",
-      "The <em>Palette</em>",
-      "The <em>Frieze</em>",
-      "The <em>Library</em>",
-      "The <em>Compass</em>",
-      "The <em>Self-Portrait</em>",
-      "The <em>Mailbox</em>",
-      "The <em>Archive</em>"
-    ]);
+  it("ROOM_EN derivado == tituloEn de la narrativa en orden DOM", () => {
+    expect(roomEnList()).toEqual(narrative.rooms.map((s) => s.tituloEn));
   });
 
   it("el HTML generado no tiene estructura de salas hardcodeada ni scripts inline", () => {
