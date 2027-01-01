@@ -1,20 +1,20 @@
 {
   "schema": "now/v1",
-  "asOf": "2026-12-23T20:39:38Z",
+  "asOf": "2026-12-24T16:28:09Z",
   "items": [
     {
       "kind": "pr",
-      "title": "feat(gate): the CLI command set runs on every PR, and in both directions (#596)",
-      "url": "https://github.com/ChristianLuciani/profile-as-code/pull/597",
-      "date": "2026-12-23",
-      "source": "github:ChristianLuciani/profile-as-code"
+      "title": "fix(follow-up #194): NITs de review F1-F3 + redirect de /ingenieria/",
+      "url": "https://github.com/ChristianLuciani/christianluciani.github.io/pull/195",
+      "date": "2026-12-24",
+      "source": "github:ChristianLuciani/christianluciani.github.io"
     },
     {
       "kind": "pr",
-      "title": "feat(cli): pasco contract — the contract on screen, offline (#568)",
-      "url": "https://github.com/ChristianLuciani/profile-as-code/pull/599",
-      "date": "2026-12-23",
-      "source": "github:ChristianLuciani/profile-as-code"
+      "title": "feat(agent): hechos del CV fuera de profile.json y chat-context.json (currentRole mínimo)",
+      "url": "https://github.com/ChristianLuciani/christianluciani.github.io/pull/196",
+      "date": "2026-12-24",
+      "source": "github:ChristianLuciani/christianluciani.github.io"
     },
     {
       "kind": "release",
